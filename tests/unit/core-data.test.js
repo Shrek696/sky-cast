@@ -49,6 +49,21 @@ function modelAt(time, isDay = true) {
   };
 }
 
+function cachedForecastAt(currentIso, firstHourIso = currentIso, location = STOCKHOLM) {
+  const firstHour = Date.parse(firstHourIso);
+  const model = modelAt(localIsoAt(Date.parse(currentIso), location));
+  const firstDay = Date.parse(`${model.daily[0].date}T00:00:00Z`);
+  model.location = location;
+  model.hourly = Array.from({ length: 24 }, (_, index) => ({
+    ...model.current, time: localIsoAt(firstHour + index * 3600000, location)
+  }));
+  model.daily = Array.from({ length: 7 }, (_, index) => ({
+    ...model.daily[0], date: new Date(firstDay + index * 86400000).toISOString().slice(0, 10),
+    sunrise: null, sunset: null
+  }));
+  return model;
+}
+
 test('conversions preserve metric data, handle missing values, and round-trip from imperial', () => {
   for (const convert of [temperature, speed, pressure, precipitation]) {
     assert.equal(convert(12.5, 'metric'), 12.5);
@@ -190,7 +205,7 @@ test('preferences recover from corrupt or unknown versions and sanitize, dedupli
 
 test('forecast cache transitions at TTL, rejects malformed models, and bounds retained entries', t => {
   const data = mockStorage(t);
-  const model = modelAt('2026-03-20T12:00');
+  const model = cachedForecastAt('2026-03-20T11:00Z');
   assert.ok(saveForecast(model));
   assert.deepEqual(readForecast(STOCKHOLM, model.fetchedAt + 599999), { model, stale: false });
   assert.deepEqual(readForecast(STOCKHOLM, model.fetchedAt + 600000), { model, stale: true });
@@ -210,6 +225,56 @@ test('forecast cache transitions at TTL, rejects malformed models, and bounds re
   assert.equal(readForecast(place), null);
 });
 
+test('forecast cache rejects legacy partial or gapped windows on read and write', t => {
+  const data = mockStorage(t);
+  const key = locationKey(STOCKHOLM);
+  const cases = [
+    ['truncated hours', model => { model.hourly.pop(); }],
+    ['empty days', model => { model.daily = []; }],
+    ['truncated days', model => { model.daily.pop(); }],
+    ['missing current hour', model => {
+      model.hourly.shift();
+      model.hourly.push({ ...model.current, time: '2026-03-21T12:00' });
+    }],
+    ['gap in hours', model => {
+      model.hourly.splice(2, 1);
+      model.hourly.push({ ...model.current, time: '2026-03-21T12:00' });
+    }],
+    ['gap in dates', model => {
+      model.daily.splice(2, 1);
+      model.daily.push({ ...model.daily.at(-1), date: '2026-03-27' });
+    }]
+  ];
+  for (const [description, change] of cases) {
+    const model = cachedForecastAt('2026-03-20T11:00Z');
+    change(model);
+    data.set(FORECASTS_KEY, JSON.stringify({ version: 1, entries: { [key]: model } }));
+    assert.equal(readForecast(STOCKHOLM), null, description);
+    assert.equal(saveForecast(model), false, description);
+  }
+});
+
+test('forecast cache preserves both DST folds, skipped labels and fractional offsets', t => {
+  mockStorage(t);
+  const lordHowe = {
+    name: 'Lord Howe Island', lat: -31.55, lon: 159.08, timezone: 'Australia/Lord_Howe', utcOffsetSeconds: 37800
+  };
+  const kathmandu = {
+    name: 'Kathmandu', lat: 27.72, lon: 85.32, timezone: 'Asia/Kathmandu', utcOffsetSeconds: 20700
+  };
+  const summerStockholm = { ...STOCKHOLM, utcOffsetSeconds: 7200 };
+  const models = [
+    cachedForecastAt('2026-10-25T00:15Z', '2026-10-25T00:00Z', summerStockholm),
+    cachedForecastAt('2026-10-25T01:15Z', '2026-10-25T01:00Z', summerStockholm),
+    cachedForecastAt('2026-10-03T14:45Z', '2026-10-03T14:30Z', lordHowe),
+    cachedForecastAt('2026-06-01T18:30Z', '2026-06-01T18:15Z', kathmandu)
+  ];
+  for (const model of models) {
+    assert.ok(saveForecast(model));
+    assert.deepEqual(readForecast(model.location, model.fetchedAt), { model, stale: false });
+  }
+});
+
 test('unavailable browser storage degrades to defaults and false writes', t => {
   mockStorage(t);
   Object.defineProperty(globalThis, 'localStorage', {
@@ -219,5 +284,5 @@ test('unavailable browser storage degrades to defaults and false writes', t => {
   assert.deepEqual(loadPreferences(), DEFAULT_PREFERENCES);
   assert.equal(savePreferences(DEFAULT_PREFERENCES), false);
   assert.equal(readForecast(STOCKHOLM), null);
-  assert.equal(saveForecast(modelAt('2026-03-20T12:00')), false);
+  assert.equal(saveForecast(cachedForecastAt('2026-03-20T11:00Z')), false);
 });

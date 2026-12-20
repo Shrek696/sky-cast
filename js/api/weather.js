@@ -2,6 +2,10 @@ import { requestJSON, SkyCastError } from './http.js';
 import { localIsoAt } from '../core/format.js';
 
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
+const HOUR_SECONDS = 3600;
+const DAY_SECONDS = 86400;
+const FORECAST_HOURS = 24;
+const FORECAST_DAYS = 7;
 const READING_FIELDS = {
   temperatureC: 'temperature_2m',
   feelsLikeC: 'apparent_temperature',
@@ -28,6 +32,8 @@ const DAILY_FIELDS = {
 };
 const READING_PARAMETERS = [...Object.values(READING_FIELDS), 'is_day'];
 const DAILY_PARAMETERS = Object.values(DAILY_FIELDS);
+const REQUIRED_HOURLY = ['temperature_2m', 'weather_code'];
+const REQUIRED_DAILY = ['temperature_2m_min', 'temperature_2m_max', 'weather_code'];
 
 function forecastUrl(locations, fields) {
   if (locations.some(location =>
@@ -60,17 +66,22 @@ function hasCurrent(data) {
     isTimestamp(data.current?.time);
 }
 
-function hasSeries(section, fields) {
+function hasSeries(section, step, fields, required) {
   const times = section?.time;
   if (!Array.isArray(times) || times.length === 0 || !times.every((time, index) =>
-    isTimestamp(time) && (index === 0 || time > times[index - 1]))) return false;
-  return fields.every(field => section[field] == null ||
-    (Array.isArray(section[field]) && section[field].length === times.length));
+    isTimestamp(time) && (index === 0 || time - times[index - 1] === step))) return false;
+  return fields.every(field => {
+    const values = section[field];
+    if (values == null && !required.includes(field)) return true;
+    return Array.isArray(values) && values.length === times.length &&
+      values.every(value => value === null || Number.isFinite(value));
+  });
 }
 
 function isForecast(data) {
-  return hasCurrent(data) && hasSeries(data.hourly, READING_PARAMETERS) &&
-    hasSeries(data.daily, DAILY_PARAMETERS);
+  return hasCurrent(data) &&
+    hasSeries(data.hourly, HOUR_SECONDS, READING_PARAMETERS, REQUIRED_HOURLY) &&
+    hasSeries(data.daily, DAY_SECONDS, DAILY_PARAMETERS, REQUIRED_DAILY);
 }
 
 function numberOrNull(value) {
@@ -83,7 +94,7 @@ function percent(value) {
 
 function readSolarTime(value, dayStart, location) {
   // Polar events can use either midnight boundary of the API's fixed-offset day.
-  if (!isTimestamp(value) || value === 0 || value === dayStart || value === dayStart + 86400) {
+  if (!isTimestamp(value) || value === 0 || value === dayStart || value === dayStart + DAY_SECONDS) {
     return null;
   }
   return localIsoAt(value * 1000, location);
@@ -134,23 +145,28 @@ export async function fetchForecast(location, { signal } = {}) {
     current: READING_PARAMETERS.join(','),
     hourly: READING_PARAMETERS.join(','),
     daily: DAILY_PARAMETERS.join(','),
-    forecast_days: '7'
+    forecast_days: String(FORECAST_DAYS)
   });
   const data = await requestJSON(url, { signal, validate: isForecast });
   const fetchedAt = Date.now();
   const forecastLocation = { ...location, timezone: data.timezone, utcOffsetSeconds: data.utc_offset_seconds };
-  const currentTime = localIsoAt(data.current.time * 1000, forecastLocation);
-  const daily = data.daily.time
-    .map((_, index) => normalizeDay(data.daily, index, forecastLocation))
-    .filter(day => day.date >= currentTime.slice(0, 10))
-    .slice(0, 7);
-  const current = normalizeReading(data.current.time, key => data.current[key], forecastLocation, daily);
+  const today = localIsoAt(data.current.time * 1000, forecastLocation).slice(0, 10);
+  // Open-Meteo anchors its hourly grid and daily boundaries to the response's fixed offset.
+  const offset = forecastLocation.utcOffsetSeconds;
+  const hourStart = Math.floor((data.current.time + offset) / HOUR_SECONDS) * HOUR_SECONDS - offset;
+  const dayStart = Date.parse(`${today}T00:00:00Z`) / 1000 - offset;
+  const firstHour = data.hourly.time.indexOf(hourStart);
+  const firstDay = data.daily.time.indexOf(dayStart);
+  if (firstHour === -1 || firstHour + FORECAST_HOURS > data.hourly.time.length ||
+    firstDay === -1 || firstDay + FORECAST_DAYS > data.daily.time.length) {
+    throw new SkyCastError('invalid-data', 'Incomplete forecast coverage.');
+  }
 
-  // Find the latest hourly instant at or before the current observation, including repeated DST hours.
-  const afterCurrent = data.hourly.time.findIndex(time => time > data.current.time);
-  const start = afterCurrent === -1 ? data.hourly.time.length - 1 : Math.max(0, afterCurrent - 1);
-  const hourly = data.hourly.time.slice(start, start + 24).map((time, offset) =>
-    normalizeReading(time, key => data.hourly[key]?.[start + offset], forecastLocation, daily));
+  const daily = data.daily.time.slice(firstDay, firstDay + FORECAST_DAYS)
+    .map((_, index) => normalizeDay(data.daily, firstDay + index, forecastLocation));
+  const current = normalizeReading(data.current.time, key => data.current[key], forecastLocation, daily);
+  const hourly = data.hourly.time.slice(firstHour, firstHour + FORECAST_HOURS).map((time, index) =>
+    normalizeReading(time, key => data.hourly[key]?.[firstHour + index], forecastLocation, daily));
   return { location: forecastLocation, current, hourly, daily, fetchedAt };
 }
 

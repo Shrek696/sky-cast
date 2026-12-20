@@ -25,6 +25,31 @@ function typed(code, details = {}) {
   return { name: SkyCastError.name, code, ...details };
 }
 
+function seconds(iso) {
+  return Date.parse(iso) / 1000;
+}
+
+function syntheticForecast({ timezone, utcOffsetSeconds, dayStart, currentTime }) {
+  const start = seconds(dayStart);
+  const hours = Array.from({ length: 168 }, (_, index) => start + index * 3600);
+  const days = Array.from({ length: 7 }, (_, index) => start + index * 86400);
+  return {
+    timezone, utc_offset_seconds: utcOffsetSeconds,
+    current: { time: seconds(currentTime), weather_code: null, cloud_cover: 104 },
+    hourly: {
+      time: hours,
+      temperature_2m: hours.map((_, index) => index),
+      weather_code: hours.map(() => null)
+    },
+    daily: {
+      time: days,
+      temperature_2m_min: days.map(() => 4),
+      temperature_2m_max: days.map(() => 12),
+      weather_code: days.map(() => 3)
+    }
+  };
+}
+
 test('JSON transport retries network and server failures, then validates data', async t => {
   let calls = 0;
   t.mock.method(globalThis, 'fetch', async () => {
@@ -111,64 +136,148 @@ test('normalizes the captured Stockholm response to metric values and forecast-l
 });
 
 test('repeat DST hour is sliced by instant and daily labels keep their aggregation dates', async t => {
-  const seconds = iso => Date.parse(iso) / 1000;
-  const raw = {
-    timezone: 'Europe/Stockholm',
-    utc_offset_seconds: 7200,
-    current: { time: seconds('2026-10-25T01:15Z'), weather_code: null, cloud_cover: 104 },
-    hourly: {
-      time: ['2026-10-25T00:00Z', '2026-10-25T01:00Z', '2026-10-25T02:00Z'].map(seconds),
-      temperature_2m: [10, 11, null]
-    },
-    daily: {
-      time: ['2026-10-24T22:00Z', '2026-10-25T22:00Z'].map(seconds),
-      sunrise: ['2026-10-25T05:30Z', '2026-10-26T05:35Z'].map(seconds),
-      sunset: [seconds('2026-10-25T15:15Z'), null]
-    }
-  };
+  const raw = syntheticForecast({
+    timezone: 'Europe/Stockholm', utcOffsetSeconds: 7200,
+    dayStart: '2026-10-24T22:00Z', currentTime: '2026-10-25T00:15Z'
+  });
+  raw.hourly.temperature_2m[4] = null;
+  raw.daily.sunrise = raw.daily.time.map(day => day + 7.5 * 3600);
+  raw.daily.sunrise[1] = seconds('2026-10-26T05:35Z');
+  raw.daily.sunset = raw.daily.time.map(() => null);
+  raw.daily.temperature_2m_min[1] = null;
   t.mock.method(globalThis, 'fetch', async () => Response.json(raw));
 
+  const first = await fetchForecast(STOCKHOLM);
+  assert.equal(first.hourly.length, 24);
+  assert.deepEqual(first.hourly.slice(0, 3).map(row => row.time), [
+    '2026-10-25T02:00', '2026-10-25T02:00', '2026-10-25T03:00'
+  ]);
+  assert.deepEqual(first.hourly.slice(0, 3).map(row => row.temperatureC), [2, 3, null]);
+  assert.equal(first.hourly[0].weatherCode, null);
+
+  raw.current.time = seconds('2026-10-25T01:15Z');
   const model = await fetchForecast(STOCKHOLM);
   assert.equal(model.current.time, '2026-10-25T02:15');
   assert.equal(model.current.cloudCover, 100);
   assert.equal(model.current.weatherCode, null);
   assert.equal(model.current.precipitationProbability, null);
+  assert.equal(model.hourly.length, 24);
   assert.equal(model.hourly[0].time, '2026-10-25T02:00');
-  assert.equal(model.hourly[0].temperatureC, 11);
+  assert.equal(model.hourly[0].temperatureC, 3);
   assert.equal(model.hourly[1].temperatureC, null);
+  assert.equal(model.daily.length, 7);
   assert.equal(model.daily[1].date, '2026-10-26');
+  assert.equal(model.daily[1].minC, null);
   assert.equal(model.daily[1].sunrise, '2026-10-26T06:35');
   assert.equal(model.daily[1].sunset, null);
 });
 
+test('spring DST preserves hourly instants when local labels skip by half an hour', async t => {
+  const raw = syntheticForecast({
+    timezone: 'Australia/Lord_Howe', utcOffsetSeconds: 37800,
+    dayStart: '2026-10-03T13:30Z', currentTime: '2026-10-03T14:45Z'
+  });
+  t.mock.method(globalThis, 'fetch', async () => Response.json(raw));
+
+  const model = await fetchForecast({ name: 'Lord Howe Island', lat: -31.55, lon: 159.08 });
+  assert.equal(model.current.time, '2026-10-04T01:15');
+  assert.equal(model.hourly.length, 24);
+  assert.deepEqual(model.hourly.slice(0, 3).map(row => row.time), [
+    '2026-10-04T01:00', '2026-10-04T02:30', '2026-10-04T03:30'
+  ]);
+  assert.deepEqual(model.daily.map(day => day.date), [
+    '2026-10-04', '2026-10-05', '2026-10-06', '2026-10-07', '2026-10-08', '2026-10-09', '2026-10-10'
+  ]);
+  assert.equal(model.daily[0].sunrise, null);
+});
+
 test('both polar no-event patterns become null, with daylight status preserved', async t => {
-  const midnight = REAL_FORECAST.daily.time[0];
-  const raw = {
-    ...REAL_FORECAST, timezone: 'Arctic/Longyearbyen',
-    daily: { time: [midnight], sunrise: [midnight], sunset: [midnight] }
-  };
-  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json(raw));
+  const polarNight = syntheticForecast({
+    timezone: 'Arctic/Longyearbyen', utcOffsetSeconds: 3600,
+    dayStart: '2026-12-19T23:00Z', currentTime: '2026-12-20T01:30Z'
+  });
+  polarNight.current.is_day = 0;
+  polarNight.hourly.is_day = polarNight.hourly.time.map(() => 0);
+  polarNight.daily.sunrise = polarNight.daily.time;
+  polarNight.daily.sunset = polarNight.daily.time;
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json(polarNight));
   const night = await fetchForecast({ name: 'Longyearbyen', lat: 78.22, lon: 15.65 });
+  assert.equal(night.hourly.length, 24);
+  assert.equal(night.daily.length, 7);
   assert.equal(night.daily[0].sunrise, null);
   assert.equal(night.daily[0].sunset, null);
   assert.equal(night.current.isDay, false);
+  assert.equal(night.hourly[0].isDay, false);
 
-  fetch.mock.mockImplementation(async () => Response.json({
-    ...raw,
-    current: { ...raw.current, is_day: 1 },
-    daily: { ...raw.daily, sunset: [midnight + 86400] }
-  }));
+  const polarDay = syntheticForecast({
+    timezone: 'Antarctica/McMurdo', utcOffsetSeconds: 46800,
+    dayStart: '2026-12-19T11:00Z', currentTime: '2026-12-20T01:30Z'
+  });
+  polarDay.current.is_day = 1;
+  polarDay.hourly.is_day = polarDay.hourly.time.map(() => 1);
+  polarDay.daily.sunrise = polarDay.daily.time;
+  polarDay.daily.sunset = polarDay.daily.time.map(day => day + 86400);
+  fetch.mock.mockImplementation(async () => Response.json(polarDay));
   const day = await fetchForecast({ name: 'McMurdo Station', lat: -77.85, lon: 166.67 });
+  assert.equal(day.hourly.length, 24);
+  assert.equal(day.daily.length, 7);
   assert.equal(day.daily[0].sunrise, null);
   assert.equal(day.daily[0].sunset, null);
   assert.equal(day.current.isDay, true);
+  assert.equal(day.hourly[0].isDay, true);
 });
 
-test('rejects malformed or misaligned forecast series', async t => {
-  t.mock.method(globalThis, 'fetch', async () => Response.json({
-    ...REAL_FORECAST, hourly: { ...REAL_FORECAST.hourly, temperature_2m: [2] }
-  }));
-  await assert.rejects(fetchForecast(STOCKHOLM), typed('invalid-data'));
+test('rejects incomplete or misaligned forecast coverage with complete measurement arrays', async t => {
+  let raw;
+  t.mock.method(globalThis, 'fetch', async () => Response.json(raw));
+  const cases = [
+    ['less than 24 samples after the observation', data => {
+      for (const series of Object.values(data.hourly)) series.length = 24;
+    }],
+    ['series starts after the current hour', data => {
+      for (const series of Object.values(data.hourly)) series.splice(0, 3);
+    }],
+    ['an hour is missing inside the window', data => {
+      for (const series of Object.values(data.hourly)) series.splice(8, 1);
+    }],
+    ['hourly timestamps use the wrong minute', data => {
+      data.hourly.time = data.hourly.time.map(time => time + 900);
+    }],
+    ['only six days', data => {
+      for (const series of Object.values(data.daily)) series.pop();
+    }],
+    ['daily series starts tomorrow', data => {
+      data.daily.time = data.daily.time.map(time => time + 86400);
+    }],
+    ['a day is missing inside the window', data => {
+      data.daily.time = data.daily.time.map((time, index) => index < 3 ? time : time + 86400);
+    }]
+  ];
+  for (const [description, change] of cases) {
+    raw = structuredClone(REAL_FORECAST);
+    change(raw);
+    await assert.rejects(fetchForecast(STOCKHOLM), typed('invalid-data'), description);
+  }
+});
+
+test('rejects absent essential measurements and malformed measurement arrays', async t => {
+  let raw;
+  t.mock.method(globalThis, 'fetch', async () => Response.json(raw));
+  const cases = [
+    ['missing hourly temperature', data => { delete data.hourly.temperature_2m; }],
+    ['null hourly weather codes', data => { data.hourly.weather_code = null; }],
+    ['short hourly temperatures', data => { data.hourly.temperature_2m = [2]; }],
+    ['invalid hourly temperature', data => { data.hourly.temperature_2m[2] = '2'; }],
+    ['missing daily temperature minimum', data => { delete data.daily.temperature_2m_min; }],
+    ['missing daily temperature maximum', data => { delete data.daily.temperature_2m_max; }],
+    ['missing daily weather codes', data => { delete data.daily.weather_code; }],
+    ['invalid daily UV array', data => { data.daily.uv_index_max = {}; }]
+  ];
+  for (const [description, change] of cases) {
+    raw = structuredClone(REAL_FORECAST);
+    change(raw);
+    await assert.rejects(fetchForecast(STOCKHOLM), typed('invalid-data'), description);
+  }
   await assert.rejects(fetchForecast({ lat: 91, lon: 10 }), typed('invalid-data'));
 });
 

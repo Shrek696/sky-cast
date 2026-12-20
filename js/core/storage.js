@@ -1,3 +1,4 @@
+import { localIsoAt } from './format.js';
 import { round } from './units.js';
 
 const PREFERENCES_KEY = 'skycast:preferences:v1';
@@ -5,6 +6,8 @@ const FORECASTS_KEY = 'skycast:forecasts:v1';
 const VERSION = 1;
 const FORECAST_LIMIT = 12;
 const FORECAST_TTL = 600000;
+const HOUR_MS = 3600000;
+const DAY_MS = 86400000;
 const DEFAULT_SETTINGS = { units: 'metric', theme: 'system', animations: 'auto' };
 const READING_NUMBERS = [
   'temperatureC', 'feelsLikeC', 'weatherCode', 'windSpeedKmh', 'windGustsKmh',
@@ -147,19 +150,43 @@ function isForecastLocation(location) {
     );
 }
 
+function hasHourlyCoverage({ current, hourly, location }) {
+  const wallTime = Date.parse(`${current.time}Z`);
+  const fixedOffset = location.utcOffsetSeconds * 1000;
+  const estimate = wallTime - fixedOffset;
+
+  // The cache keeps wall times. Try the offsets around the observation to resolve a DST fold.
+  return [estimate, estimate - DAY_MS, estimate + DAY_MS].some(probe => {
+    const probeWallTime = Date.parse(`${localIsoAt(probe, location)}Z`);
+    const currentInstant = probe + wallTime - probeWallTime;
+    if (localIsoAt(currentInstant, location) !== current.time) return false;
+    const hourStart = Math.floor((currentInstant + fixedOffset) / HOUR_MS) * HOUR_MS - fixedOffset;
+    return hourly.every((reading, index) =>
+      reading.time === localIsoAt(hourStart + index * HOUR_MS, location));
+  });
+}
+
+function hasDailyCoverage({ current, daily }) {
+  const today = Date.parse(`${current.time.slice(0, 10)}T00:00:00Z`);
+  return daily.every(({ date }, index) => Date.parse(`${date}T00:00:00Z`) === today + index * DAY_MS);
+}
+
 function isForecast(model) {
   return isRecord(model) && isForecastLocation(model.location) &&
     Number.isSafeInteger(model.fetchedAt) && model.fetchedAt >= 0 &&
     isReading(model.current) &&
-    Array.isArray(model.hourly) && model.hourly.length <= 24 && model.hourly.every(isReading) &&
-    Array.isArray(model.daily) && model.daily.length <= 7 && model.daily.every(isDay);
+    Array.isArray(model.hourly) && model.hourly.length === 24 && Array.from(model.hourly).every(isReading) &&
+    Array.isArray(model.daily) && model.daily.length === 7 && Array.from(model.daily).every(isDay) &&
+    hasHourlyCoverage(model) && hasDailyCoverage(model);
 }
 
 function readEntries() {
   const entries = getDocument(FORECASTS_KEY)?.entries;
-  if (!isRecord(entries)) return [];
-  return Object.entries(entries).filter(([key, model]) =>
-    isForecast(model) && key === locationKey(model.location));
+  return isRecord(entries) ? entries : {};
+}
+
+function isForecastEntry(key, model) {
+  return isForecast(model) && key === locationKey(model.location);
 }
 
 /**
@@ -170,8 +197,8 @@ function readEntries() {
  */
 export function readForecast(location, nowMs = Date.now()) {
   const key = locationKey(location);
-  const model = key && readEntries().find(([entryKey]) => entryKey === key)?.[1];
-  if (!model) return null;
+  const model = key && readEntries()[key];
+  if (!isForecastEntry(key, model)) return null;
   const age = nowMs - model.fetchedAt;
   return { model, stale: age < 0 || age >= FORECAST_TTL };
 }
@@ -180,7 +207,8 @@ export function readForecast(location, nowMs = Date.now()) {
 export function saveForecast(model) {
   if (!isForecast(model)) return false;
   const key = locationKey(model.location);
-  const entries = new Map(readEntries());
+  const entries = new Map(Object.entries(readEntries()).filter(([entryKey, entry]) =>
+    isForecastEntry(entryKey, entry)));
   if ((entries.get(key)?.fetchedAt ?? -1) <= model.fetchedAt) entries.set(key, model);
   const newest = [...entries]
     .sort(([, a], [, b]) => b.fetchedAt - a.fetchedAt)
