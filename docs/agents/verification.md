@@ -337,3 +337,57 @@ for (const [key,scene] of Object.entries(PRESETS)) {
 }
 console.log('36 preset descriptors OK');
 ```
+
+## .tools/connectivity.cjs
+
+A6 identified a gap while the dashboard was loading. The lead used `node .tools/connectivity.cjs before` on e59d025 and `node .tools/connectivity.cjs after` on b44f565. The browser test holds the real dashboard module at the end of its evaluation, changes the reported connection and dispatches the corresponding event. After release it checks forecast requests, rendered hours, the offline banner and page errors. Both directions failed on the original code and passed after the two listeners were moved ahead of startup. [Before and after](connectivity.json). The weather request is fulfilled by a fixture even when the simulated browser reports offline. The test isolates event delivery from the physical network.
+
+```js
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const { chromium } = require('playwright-core');
+
+(async () => {
+  const browser = await chromium.launch({ channel: 'msedge', headless: true });
+  const result = [];
+  try {
+    for (const online of [false, true]) {
+      const page = await browser.newPage({ reducedMotion: 'reduce' });
+      const errors = [];
+      page.on('pageerror', err => errors.push(err.message));
+      let forecasts = 0;
+      await page.addInitScript(value => {
+        Object.defineProperty(navigator, 'onLine', { get: () => value, configurable: true });
+      }, online);
+      await page.route('**/js/ui/dashboard.js', route => {
+        const original = fs.readFileSync('js/ui/dashboard.js', 'utf8');
+        return route.fulfill({
+          contentType: 'text/javascript',
+          body: original + '\nawait new Promise(resolve => { window.releaseViews = resolve; });'
+        });
+      });
+      await page.route('https://api.open-meteo.com/**', route => {
+        forecasts++;
+        return route.fulfill({ path: 'tests/fixtures/open-meteo-stockholm.json', contentType: 'application/json' });
+      });
+      await page.goto('http://127.0.0.1:8765/sky-cast/', { waitUntil: 'commit' });
+      await page.waitForFunction(() => window.releaseViews !== undefined, null, { timeout: 5000 });
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, 'onLine', { value: !navigator.onLine, configurable: true });
+        window.dispatchEvent(new Event(navigator.onLine ? 'online' : 'offline'));
+        window.releaseViews();
+      });
+      await page.getByRole('combobox').waitFor({ timeout: 5000 });
+      await page.waitForFunction(() => document.querySelectorAll('.sc-hourly__time').length === 24, null, { timeout: 2500 }).catch(() => {});
+      const offlineMessage = await page.locator('#banner').isVisible();
+      const hours = await page.locator('.sc-hourly__time').count();
+      const pass = forecasts === 1 && offlineMessage === online && hours === 24 && errors.length === 0;
+      result.push({ initiallyOnline: online, nowOnline: !online, forecasts, offlineMessage, hours, errors, pass });
+      await page.close();
+    }
+  } finally { await browser.close(); }
+  console.log(result);
+  fs.writeFileSync('.tools/connectivity-' + (process.argv[2] || 'check') + '.json',JSON.stringify(result,null,2));
+  assert(result.every(item => item.pass), 'A connection change was lost during startup');
+})().catch(err => { console.error(err.message); process.exitCode = 1; });
+```

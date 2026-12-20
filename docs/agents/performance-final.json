@@ -1,0 +1,334 @@
+{
+  "revision": "b44f565",
+  "summary": {
+    "lighthouse": "13.9.1",
+    "version": "161.0.8219.4",
+    "url": "http://127.0.0.1:8765/sky-cast/",
+    "form": "mobile",
+    "throttling": "simulate",
+    "fetchTime": "2026-12-20T02:39:19.143Z",
+    "score": 96,
+    "audits": {
+      "first-contentful-paint": "1.1 s",
+      "largest-contentful-paint": "2.7 s",
+      "total-blocking-time": "110 ms",
+      "cumulative-layout-shift": "0.012",
+      "speed-index": "1.9 s",
+      "total-byte-weight": "Total size was 133 KiB",
+      "render-blocking-insight": "Est savings of 450 ms"
+    },
+    "warnings": [],
+    "requestCount": 61,
+    "errorsHttp": [],
+    "forecast": [
+      200
+    ]
+  },
+  "requests": [
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/",
+      "status": 200,
+      "bytes": 2015
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/theme-init.js",
+      "status": 200,
+      "bytes": 808
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/css/tokens.css",
+      "status": 200,
+      "bytes": 916
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/css/base.css",
+      "status": 200,
+      "bytes": 1116
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/css/layout.css",
+      "status": 200,
+      "bytes": 1657
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/css/components.css",
+      "status": 200,
+      "bytes": 1814
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/css/features.css",
+      "status": 200,
+      "bytes": 4400
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/css/charts.css",
+      "status": 200,
+      "bytes": 1149
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/css/widgets.css",
+      "status": 200,
+      "bytes": 1141
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/css/atmosphere.css",
+      "status": 200,
+      "bytes": 2272
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/api/http.js",
+      "status": 200,
+      "bytes": 1762
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/api/weather.js",
+      "status": 200,
+      "bytes": 2914
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/core/format.js",
+      "status": 200,
+      "bytes": 1739
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/core/storage.js",
+      "status": 200,
+      "bytes": 3019
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/ui/controller.js",
+      "status": 200,
+      "bytes": 3984
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/core/units.js",
+      "status": 200,
+      "bytes": 969
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/ui/strings.js",
+      "status": 200,
+      "bytes": 3575
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/ui/dom.js",
+      "status": 200,
+      "bytes": 1844
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/ui/dashboard.js",
+      "status": 200,
+      "bytes": 487
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/ui/current.js",
+      "status": 200,
+      "bytes": 2470
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/core/wmo.js",
+      "status": 200,
+      "bytes": 1002
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/main.js",
+      "status": 200,
+      "bytes": 4203
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/assets/icons/sprite.svg",
+      "status": 200,
+      "bytes": 2109
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/assets/favicon.svg",
+      "status": 200,
+      "bytes": 471
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/ui/solar.js",
+      "status": 200,
+      "bytes": 756
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/core/scene-model.js",
+      "status": 200,
+      "bytes": 1106
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/core/store.js",
+      "status": 200,
+      "bytes": 673
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/ui/feedback.js",
+      "status": 200,
+      "bytes": 2035
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/api/geolocation.js",
+      "status": 200,
+      "bytes": 972
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/api/reverse-geocode.js",
+      "status": 200,
+      "bytes": 1204
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=59.3293&longitude=18.0686&timezone=auto&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Crelative_humidity_2m%2Cpressure_msl%2Cprecipitation%2Cprecipitation_probability%2Cuv_index%2Ccloud_cover%2Cis_day&hourly=temperature_2m%2Capparent_temperature%2Cweather_code%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Crelative_humidity_2m%2Cpressure_msl%2Cprecipitation%2Cprecipitation_probability%2Cuv_index%2Ccloud_cover%2Cis_day&daily=temperature_2m_min%2Ctemperature_2m_max%2Cweather_code%2Csunrise%2Csunset%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cuv_index_max&forecast_days=7",
+      "status": 200,
+      "bytes": 4094
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/ui/daily.js",
+      "status": 200,
+      "bytes": 1014
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/ui/details.js",
+      "status": 200,
+      "bytes": 1323
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/ui/favorites.js",
+      "status": 200,
+      "bytes": 2027
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/ui/hourly.js",
+      "status": 200,
+      "bytes": 2292
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/ui/search.js",
+      "status": 200,
+      "bytes": 3568
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/ui/settings.js",
+      "status": 200,
+      "bytes": 2093
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/ui/welcome.js",
+      "status": 200,
+      "bytes": 1328
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/charts/daily-range-chart.js",
+      "status": 200,
+      "bytes": 1634
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/widgets/humidity-ring.js",
+      "status": 200,
+      "bytes": 639
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/widgets/precip-card.js",
+      "status": 200,
+      "bytes": 674
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/widgets/pressure-gauge.js",
+      "status": 200,
+      "bytes": 727
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/widgets/sun-arc.js",
+      "status": 200,
+      "bytes": 987
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/widgets/uv-gauge.js",
+      "status": 200,
+      "bytes": 731
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/widgets/wind-compass.js",
+      "status": 200,
+      "bytes": 865
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/charts/hourly-chart.js",
+      "status": 200,
+      "bytes": 3337
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/api/geocoding.js",
+      "status": 200,
+      "bytes": 1084
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/widgets/widget-core.js",
+      "status": 200,
+      "bytes": 1180
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/charts/chart-core.js",
+      "status": 200,
+      "bytes": 1489
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/assets/icons/sprite.svg",
+      "status": 200,
+      "bytes": 2109
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/assets/icons/sprite.svg",
+      "status": 200,
+      "bytes": 2109
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/scenes/scene-manager.js",
+      "status": 200,
+      "bytes": 5320
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/scenes/sky-palettes.js",
+      "status": 200,
+      "bytes": 11557
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/scenes/layers/landscape.js",
+      "status": 200,
+      "bytes": 7664
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/scenes/layers/stars.js",
+      "status": 200,
+      "bytes": 2481
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/scenes/layers/sun.js",
+      "status": 200,
+      "bytes": 3019
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/scenes/layers/clouds.js",
+      "status": 200,
+      "bytes": 4691
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/scenes/layers/fog.js",
+      "status": 200,
+      "bytes": 2480
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/scenes/layers/rain.js",
+      "status": 200,
+      "bytes": 3128
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/scenes/layers/snow.js",
+      "status": 200,
+      "bytes": 2313
+    },
+    {
+      "url": "http://127.0.0.1:8765/sky-cast/js/scenes/layers/lightning.js",
+      "status": 200,
+      "bytes": 3257
+    }
+  ]
+}

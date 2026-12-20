@@ -90,7 +90,7 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.tools\browsers"
 
 ## GitHub Pages
 
-Publishing requires the project owner?s explicit written approval after the final report. Once approved, create an empty GitHub repository, upload the approved files to its `master` branch and follow these steps.
+Publishing requires the project owner's explicit written approval after the final report. Once approved, create an empty GitHub repository, upload the approved files to its `master` branch and follow these steps.
 
 1. Keep `index.html` and the tracked [`.nojekyll`](.nojekyll) file at the root of `master`. The latter disables Jekyll processing.
 2. Open the repository's **Settings → Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**.

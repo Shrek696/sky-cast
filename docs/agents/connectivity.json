@@ -1,0 +1,48 @@
+{
+  "before": {
+    "revision": "e59d025",
+    "results": [
+      {
+        "initiallyOnline": false,
+        "nowOnline": true,
+        "forecasts": 0,
+        "offlineMessage": true,
+        "hours": 0,
+        "errors": [],
+        "pass": false
+      },
+      {
+        "initiallyOnline": true,
+        "nowOnline": false,
+        "forecasts": 1,
+        "offlineMessage": false,
+        "hours": 24,
+        "errors": [],
+        "pass": false
+      }
+    ]
+  },
+  "after": {
+    "revision": "b44f565",
+    "results": [
+      {
+        "initiallyOnline": false,
+        "nowOnline": true,
+        "forecasts": 1,
+        "offlineMessage": false,
+        "hours": 24,
+        "errors": [],
+        "pass": true
+      },
+      {
+        "initiallyOnline": true,
+        "nowOnline": false,
+        "forecasts": 1,
+        "offlineMessage": true,
+        "hours": 24,
+        "errors": [],
+        "pass": true
+      }
+    ]
+  }
+}

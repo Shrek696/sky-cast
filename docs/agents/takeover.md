@@ -40,3 +40,7 @@
 ## Performance follow-up
 
 A0, unchanged model and authority. The four paths in e59d025 are index.html for module preload hints, css/layout.css for the initial sky, js/main.js for startup ordering and js/ui/dashboard.js for the view-factory exports. The latter is a private A5 module. The public contract is unchanged. See [measurements](performance.json) and [progress](../PROGRESS.md) for all scores, commands, environment and limitations. No change requests from this step. No production host tested.
+
+## Connectivity follow-up
+
+A0, unchanged model and authority. The only new production edit after review 3 was a move of the two connectivity listeners in js/main.js before the asynchronous gap in startup. The [regression](connectivity.json) failed in both directions before the change and passed both after. No interface or scope deviation. The live rerun separately identified a test rounding issue routed to A7. The automated test toggled navigator state with a fixture and did not disconnect the physical network.

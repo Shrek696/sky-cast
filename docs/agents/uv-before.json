@@ -1,0 +1,32 @@
+{
+  "product": "b44f565",
+  "started": "2026-12-20T02:38:37.581Z",
+  "environment": {
+    "node": "v22.24.0",
+    "browser": "159.0.4402.55",
+    "mode": "Edge headless",
+    "base": "http://127.0.0.1:8765/sky-cast/",
+    "fixture": "tests/fixtures/open-meteo-stockholm.json"
+  },
+  "automated": {
+    "pass": 15,
+    "fail": 0
+  },
+  "priorLiveResult": "FAIL or unavailable",
+  "priorAssertion": "AssertionError [ERR_ASSERTION]: uv: expected 0.25",
+  "responses": [
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=59.3293&longitude=18.0686&timezone=auto&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Crelative_humidity_2m%2Cpressure_msl%2Cprecipitation%2Cprecipitation_probability%2Cuv_index%2Ccloud_cover%2Cis_day&hourly=temperature_2m%2Capparent_temperature%2Cweather_code%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Crelative_humidity_2m%2Cpressure_msl%2Cprecipitation%2Cprecipitation_probability%2Cuv_index%2Ccloud_cover%2Cis_day&daily=temperature_2m_min%2Ctemperature_2m_max%2Cweather_code%2Csunrise%2Csunset%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cuv_index_max&forecast_days=7",
+      "status": 200
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=35.6895&longitude=139.6917&timezone=auto&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Crelative_humidity_2m%2Cpressure_msl%2Cprecipitation%2Cprecipitation_probability%2Cuv_index%2Ccloud_cover%2Cis_day&hourly=temperature_2m%2Capparent_temperature%2Cweather_code%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Crelative_humidity_2m%2Cpressure_msl%2Cprecipitation%2Cprecipitation_probability%2Cuv_index%2Ccloud_cover%2Cis_day&daily=temperature_2m_min%2Ctemperature_2m_max%2Cweather_code%2Csunrise%2Csunset%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cuv_index_max&forecast_days=7",
+      "status": 200
+    }
+  ],
+  "raw": 0.25,
+  "expectedByPreviousHarness": "0.25",
+  "displayed": "0.3",
+  "independentlyRounded": "0.3",
+  "details": "Weather details\nSunrise & sunset\n06:46 - 16:30\n\nDaylight 9h 44m\n\nWind\nN\nE\nS\nW\n7 km/h\n\nFrom NNE (18°) - Gusts 26 km/h\n\nUV index\n0.3\n\nLow - Minimal protection needed\n\nHumidity\n93 %\n\nRelative humidity\n\nPressure\n1023 hPa\n\nSea level pressure\n\nPrecipitation\n25 mm\n\nToday - Precipitation chance 100 %"
+}

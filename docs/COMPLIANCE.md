@@ -88,3 +88,12 @@ All claims above concern work through 36045a1. The next section covers the closi
 | --- | --- | --- | --- | --- | --- | --- |
 | A5 docs | PASS, README only, lead wording cleanup above | PASS, root references local captures | PASS, no executable changes | PARTIAL, eight sections and unit command included, inline Python probes described without source | PARTIAL, GPT-6.2-Sol high requested after Claude quota, Sol confirmed, effort unconfirmed | PASS, instructions only |
 | A0 closing checks | PASS, evidence, log and integration cleanup as recorded | PASS, PNG tools confined to .tools | PASS, no executable changes | PASS, commands and measurements in progress log | PASS, inherited GPT-6.3-Astra xhigh | PASS, remote inventory empty |
+
+## Final review and targeted correction
+
+| Role | Ownership | Forbidden dependencies | Unsafe sinks | Reporting | Model and effort | No publication |
+| --- | --- | --- | --- | --- | --- | --- |
+| A6 final | PASS, [REVIEW_3](reviews/REVIEW_3.md) only | PASS, read-only | PASS, source scan reproduced | PASS, [eight sections](agents/reports/A6-final.md) plus commands and failures in review | PARTIAL, GPT-6.1-Terra xhigh requested, Terra confirmed, effort unconfirmed | PASS |
+| A0 for A5 | PASS, [authorized takeover](agents/takeover.md) | PASS, only listener timing changed | PASS, no new sinks | PASS, [before and after](agents/connectivity.json) and [harness](agents/verification.md) | PASS, GPT-6.3-Astra xhigh | PASS |
+
+`git diff --name-only 254dc8e 726f214` found 11 A0 paths, including seven whitespace-only normalizations, the supplemental verification listings, log, audit and review record. A6 wrote the single review. `git diff --name-only 726f214 b44f565` returned only js/main.js. The only shipped change since the approved product is a relocation of two existing statements. No new scripts, strings, endpoints or dependencies. The review approved the previous revision with a Minor finding. A0 fixed and tested it separately. The [most recent loading run](agents/performance-final.json) has 61 requests to loopback and the forecast provider, with no error responses.
