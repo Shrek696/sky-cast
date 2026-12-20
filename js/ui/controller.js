@@ -61,7 +61,7 @@ export function withRecent(recent, location) {
 /**
  * Create the controller.
  * @param {{store: {getState: Function, setState: Function}, feedback: {announce: Function, toast: Function, confirm: Function}}} deps
- * @returns {{start: () => void, selectLocation: (location: object) => void, refresh: () => void, locate: (options?: {opener?: HTMLElement, explained?: boolean}) => Promise<void>, toggleFavorite: (location: object) => void, removeFavorite: (location: object) => void, updateSettings: (patch: object) => void, setOffline: (offline: boolean) => void, revalidate: () => void, activeLocation: () => object, reportSaveFailure: () => void}}
+ * @returns {{start: () => void, selectLocation: (location: object) => void, refresh: () => void, locate: (options?: {opener?: HTMLElement, explained?: boolean}) => Promise<boolean|undefined>, toggleFavorite: (location: object) => void, removeFavorite: (location: object) => void, updateSettings: (patch: object) => void, setOffline: (offline: boolean) => void, revalidate: () => void, activeLocation: () => object, reportSaveFailure: () => void}}
  */
 export function createController({ store, feedback }) {
   let forecastRequest = null;
@@ -162,7 +162,11 @@ export function createController({ store, feedback }) {
       const rows = await fetchFavoriteWeather(favorites, { signal });
       if (generation !== favoritesGeneration) return;
       const favoriteWeather = {};
-      for (const row of rows) favoriteWeather[locationKey(row.location)] = row;
+      const retained = new Set(store.getState().favorites.map(locationKey));
+      for (const row of rows) {
+        const key = locationKey(row.location);
+        if (retained.has(key)) favoriteWeather[key] = row;
+      }
       store.setState({ favoriteWeather, favoritesLoading: false });
     } catch (error) {
       if (generation !== favoritesGeneration || isAbort(error)) return;
@@ -259,6 +263,7 @@ export function createController({ store, feedback }) {
       });
       if (generation !== locateGeneration) return;
       selectLocation({ ...place, lat: position.lat, lon: position.lon });
+      return true;
     } catch (error) {
       if (generation !== locateGeneration || isAbort(error)) return;
       failLocate(error);

@@ -37,9 +37,10 @@ export function createHourlyView(mount) {
     arrows[1].disabled = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 1;
   }
   scroller.addEventListener('scroll', syncArrows, { passive: true, signal: lifetime.signal });
-  const observer = new ResizeObserver(syncArrows);
-  observer.observe(scroller);
-  observer.observe(list);
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(syncArrows) : null;
+  observer?.observe(scroller);
+  observer?.observe(list);
+  if (!observer) window.addEventListener('resize', syncArrows, { signal: lifetime.signal });
   mount.replaceChildren(el('div', { className: 'sc-hourly__head', children: [heading, ...arrows] }), scroller);
 
   /** One hour: time, icon, temperature and rain chance in a fixed rhythm. */
@@ -80,11 +81,12 @@ export function createHourlyView(mount) {
       }
       list.replaceChildren(...model.hourly.map((reading, index) => hourNode(reading, index, state)));
       scroller.scrollLeft = 0;
+      if (!observer) syncArrows();
     },
     /** Empty the mount. */
     destroy() {
       lifetime.abort();
-      observer.disconnect();
+      observer?.disconnect();
       mount.replaceChildren();
     }
   };

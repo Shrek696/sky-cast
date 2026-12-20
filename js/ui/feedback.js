@@ -61,8 +61,12 @@ export function createFeedback({ status, toast, banner }) {
       banner.replaceChildren();
       return;
     }
-    const key = `${next.tone}|${next.message}|${next.actionLabel ?? ''}`;
-    if (key === bannerKey) return;
+    const key = [next.tone, next.actionLabel].join('|');
+    if (key === bannerKey) {
+      const text = banner.querySelector('.sc-banner__message');
+      if (text.textContent !== next.message) text.textContent = next.message;
+      return;
+    }
     bannerKey = key;
     const children = [el('p', { className: 'sc-banner__message', text: next.message })];
     if (next.actionLabel) {

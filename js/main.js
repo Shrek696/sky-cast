@@ -1,6 +1,7 @@
 /** @module main
  * Bootstrap: restore preferences, build the views, wire the store to the DOM, and start.
  */
+import { solarModelAt } from './ui/solar.js';
 import { deriveScene } from './core/scene-model.js';
 import { loadPreferences, locationKey, savePreferences } from './core/storage.js';
 import { createStore } from './core/store.js';
@@ -152,12 +153,20 @@ function start() {
     views.current.focusHeading();
   }
 
+  /** Return focus to the result only when the original control still owns it or became hidden. */
+  async function locate(opener, explained = false) {
+    const selected = await controller.locate({ opener, explained });
+    if (selected && (document.activeElement === opener || document.activeElement === document.body)) {
+      views.current.focusHeading();
+    }
+  }
+
   const views = {
     search: createSearch(mounts.search, { onSelect: chooseLocation, announce: feedback.announce }),
     units: createUnitsToggle(mounts.units, { onChange: units => controller.updateSettings({ units }) }),
     settings: createSettingsDialog(mounts.settings, { onChange: controller.updateSettings }),
     welcome: createWelcomeView(mounts.welcome, {
-      onLocate: opener => controller.locate({ opener, explained: true }),
+      onLocate: opener => locate(opener, true),
       onSelectCity: chooseLocation
     }),
     current: createCurrentView(mounts.current, {
@@ -193,7 +202,7 @@ function start() {
   /** Push the weather-derived scene to the scenery, skipping unchanged descriptors. */
   function renderScene(state) {
     if (!scene || sceneLocked || !state.weather) return;
-    const descriptor = deriveScene(state.weather);
+    const descriptor = deriveScene(solarModelAt(state.weather, Date.now()));
     const signature = JSON.stringify(descriptor);
     if (signature === sceneSignature) return;
     sceneSignature = signature;
@@ -287,7 +296,9 @@ function start() {
     const state = store.getState();
     if (document.hidden) return;
     if (state.weather && !state.stale && !state.error) controller.revalidate();
-    views.current.tick(Date.now());
+    const now = Date.now();
+    views.current.tick(now);
+    if (state.weather) guarded(() => views.details.tick(state.weather, now));
     guarded(() => renderScene(state));
     guarded(() => renderBanner(state));
   }
@@ -296,12 +307,15 @@ function start() {
     render(next, prev);
     persist(next, prev);
   });
-  mounts.locate.addEventListener('click', () => controller.locate({ opener: mounts.locate }));
+  mounts.locate.addEventListener('click', () => locate(mounts.locate));
   mounts['open-settings'].addEventListener('click', () => views.settings.open(mounts['open-settings']));
   window.addEventListener('online', () => controller.setOffline(false));
   window.addEventListener('offline', () => controller.setOffline(true));
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') controller.revalidate();
+    if (document.visibilityState === 'visible') {
+      controller.revalidate();
+      tickClock();
+    }
   });
   darkQuery.addEventListener('change', () => applyAppearance(root, store.getState().settings, darkQuery));
   motionQuery.addEventListener('change', () => renderMotion(store.getState().settings));

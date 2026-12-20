@@ -8,6 +8,7 @@ import { createSunWidget } from '../widgets/sun-arc.js';
 import { createUvWidget } from '../widgets/uv-gauge.js';
 import { createWindWidget } from '../widgets/wind-compass.js';
 import { el, skeleton } from './dom.js';
+import { solarModelAt } from './solar.js';
 import { TEXT } from './strings.js';
 
 const WIDGET_FACTORIES = [
@@ -22,7 +23,7 @@ const WIDGET_FACTORIES = [
 /**
  * Create the details grid.
  * @param {HTMLElement} mount The #details section.
- * @returns {{update: (state: {status: string, model: object|null, units: string}) => void, destroy: () => void}}
+ * @returns {{update: (state: {status: string, model: object|null, units: string, now: number}) => void, tick: (model: object, now: number) => void, destroy: () => void}}
  */
 export function createDetailsView(mount) {
   const cards = WIDGET_FACTORIES.map(() => el('article', { className: 'sc-card sc-details__card' }));
@@ -45,7 +46,7 @@ export function createDetailsView(mount) {
 
   return {
     /** Create widgets on first data and update them in place afterwards. */
-    update({ status, model, units }) {
+    update({ status, model, units, now }) {
       mount.hidden = status === 'error' && !model;
       mount.setAttribute('aria-busy', String(!model));
       if (!model) {
@@ -60,7 +61,13 @@ export function createDetailsView(mount) {
         });
         widgets = WIDGET_FACTORIES.map((create, index) => create(cards[index]));
       }
-      widgets.forEach(widget => widget.update(model, units));
+      widgets.forEach((widget, index) => {
+        widget.update(index === 0 ? solarModelAt(model, now) : model, units);
+      });
+    },
+    /** Advance only the solar instrument, leaving the measured values untouched. */
+    tick(model, now) {
+      widgets?.[0].update(solarModelAt(model, now));
     },
     /** Destroy the widgets and empty the mount. */
     destroy() {
