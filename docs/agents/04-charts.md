@@ -30,4 +30,3 @@ AGENT REPORT
 6. Checks actually run: command → result (pass/fail counts, output excerpt)
 7. Not done / not verified (and why)
 8. Known issues and risks
-

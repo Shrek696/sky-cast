@@ -1,0 +1,62 @@
+﻿# Independent review 3
+
+Reviewed commit `254dc8eb9e8175a3a4d4a7a1112e2789aa575eed`; shipped product matches `e59d025` and QA is at `636720f`. **Verdict: APPROVE**, with one Minor finding below. No open Blocker or Major was identified in the reviewed scope. This is a code-review verdict, not a declaration that all release gates or WCAG requirements are met. The lead's concurrent `docs/FINAL_REPORT.md` work is expected and was not reviewed as a finding.
+
+## Findings
+
+### Minor — Connectivity changes can be missed during deferred bootstrap
+
+**Owner A5; source-based, not browser-reproduced.** `js/main.js:48` snapshots `navigator.onLine`; the controller starts at `js/main.js:121-122`, then `js/main.js:127` awaits the dashboard module graph before attaching `online` and `offline` listeners at `js/main.js:301-302`. If connectivity changes in that interval, the event can be missed. For example, an initially offline page returning online during the import can retain `offline: true`, show an offline banner, and suppress automatic revalidation because `js/ui/controller.js:196-197` returns while offline. Conversely, an initially online page may retain an incorrect online indication. Explicit refresh can still try the network; another connectivity event can also correct the state. Register listeners before the asynchronous gap or reconcile `navigator.onLine` after listener registration, and test both transitions with a delayed dashboard import. QA's offline test (`tests/e2e/qa-functional.cjs:120-124`) changes connectivity after reload, and does not establish this startup case.
+
+No Blocker, Major or Nit findings were found in this review. A missed scenario is not by itself proof of a failure outside the source path described above.
+
+## Original findings rechecked individually
+
+1. **Major 1: first-run location focus — FIXED.** The welcome opener flows through `js/main.js:141-145,152-154`; on success focus moves to the persistent heading only if the opener or body still owns focus. Review 2 records a mocked keyboard regression; real permission UI and screen-reader behavior remain unverified.
+2. **Major 2: incomplete / gapped forecasts — FIXED.** `js/api/weather.js` validates series spacing and 24-hour / seven-day coverage; `js/core/storage.js` validates cache windows. Current unit tests cover truncated and gapped windows, both repeated DST hours, skipped labels and fractional-offset transitions. Passing fixture tests do not establish all future provider responses.
+3. **Minor 1: retry focus on age update — FIXED.** `js/ui/feedback.js:64-74` retains the button for the same banner tone and action while replacing message text only; `js/main.js:283-292` still updates age. Review 2 recorded a targeted focus regression.
+4. **Minor 2: scene and sun clock — FIXED.** `js/main.js:194,283-291` projects observation data using the current instant; `js/ui/solar.js` and `js/ui/details.js` supply current local time to solar display. Review 2 documented DST/polar projection checks. Missing events or a missing day can still require fallback to an old daylight flag.
+5. **Minor 3: late favorites result — FIXED.** `js/ui/controller.js:161-167,295-302` filters returned rows against current favorites and deletes the removed cached key; review 2 recorded a delayed-response check.
+6. **Minor 4: missing ResizeObserver — FIXED.** `js/ui/hourly.js:40` feature-detects the observer and supplies a resize fallback. Review 2 recorded a headless check with the API disabled. The newly identified connectivity race is separate from this finding.
+
+## Bootstrap and implementation examination
+
+`js/main.js:121-127,295-313` starts the controller before asynchronously importing dashboard factories, then subscribes and renders the latest store snapshot; thus a synchronous cache hit or completed forecast before subscription is included in the initial render. `js/main.js:186-198,315-333` lazily loads the scene, applies current settings and current store data after import, honors a valid own-property preset, and catches illustration failure so the forecast remains available. A dashboard import failure instead goes to the startup failure text at `js/main.js:337-339`. The deferred gap has the connectivity exception above; startup timing and import-failure behavior were not independently exercised in a browser.
+
+Inspected the contract, requirements, design specification, shell/CSP, bootstrap, controller and feedback, relevant search, API, cache, formatting, units, charts, scene and test paths. Request generations and aborts protect forecast, search and geolocation selection paths; stored data is validated and storage failures are handled. Chart controls expose keyboard handling and a live readout. The scene manager uses one active animation loop, visibility and reduced-motion handling, capped DPR/particles and cleanup. These observations are risk-focused source review, not exhaustive proofs of behavior, accessibility or leaks.
+
+Static sink search found no listed unsafe HTML or execution sinks. `index.html:5` matches the specified CSP; source URLs identify the three allowed runtime API origins, attribution links and SVG namespace identifiers. Geolocation follows a user action, and reverse lookup rounds coordinates. No tracking endpoint was identified in the searched source. Source inspection cannot prove every runtime network path; recorded QA observes only its exercised flows.
+
+Independently calculated contrast for primary / muted / accent / focus against the design's conservative light `#dce0e6`: **11.36 / 6.91 / 5.32 / 5.69**; dark `#303f56`: **9.99 / 7.19 / 6.89 / 7.40**. Against solid light `#f3f8ff`: **14.11 / 8.58 / 6.60 / 7.07**; solid dark `#10233e`: **14.78 / 10.64 / 10.20 / 10.94**. These isolated token comparisons do not verify all text, focus indicators, scenes, transparency or states.
+
+## README and evidence cross-check
+
+- `README.md:1-14`: both screenshots exist, their forced-scene, fixture and frozen-clock description agrees with `docs/qa/MATRIX.md`; visual content was not independently inspected.
+- `README.md:18-30`: F1–F11, example city, settings, feedback and cache descriptions correspond to source and the *limited* functional checks in `docs/TEST_REPORT.md` and `docs/qa/FUNCTIONAL.md`. QA uses fixtures and mocks for most flows and does not compare every value, conversion or real permission flow. The connectivity startup race qualifies the general offline behavior.
+- `README.md:32-54`: tech stack, static server instruction, 36 debug scenes, tree and architecture align with shell, source and preset definitions. The local server command and deployment instructions were not executed here. The runtime has no bundled dependency; optional QA requires separately installed tooling.
+- `README.md:56-62`: sources, permission, rounded reverse coordinates, full precision forecast coordinates, storage keys, limits and TTL align with source and the recorded API/terms audit in `docs/COMPLIANCE.md`. Service terms and limits are time-sensitive and were not independently fetched during this project-only review.
+- `README.md:64-68`: accessibility mechanisms are present in source. `docs/qa/browser-results.json` and `docs/agents/contrast.md` support the described axe result, 65-node follow-up, and 5.406 sampled minimum; sample excludes states and is not complete AA certification. `docs/agents/performance.json` records the two 96 Lighthouse scores; source-tree byte count independently matches 363,095. Measurements are isolated loopback simulations, not physical-device performance.
+- `README.md:70-108`: test commands, fixture QA, browser scope, frame sample, Pages instructions, roadmap and MIT license match recorded scope and files. Relative-link check found 13 links and no missing targets. `.tools` is ignored, so readers must follow the setup instructions or provide Node on PATH. No deployment, full browser test or external-link/terms freshness check was performed.
+
+`docs/TEST_REPORT.md` documents 15 functional passes plus live Tokyo, 24 captures, and limited browser/axe results. The later lead `docs/agents/contrast.md` adds desktop and phone sampling of all settled presets and an individual follow-up to 65 axe-incomplete nodes; it does not cover every transition, popup or user value. `docs/agents/keyboard.json` records a further scripted sequence for phone and desktop and no reported errors; its key log alone does not prove complete interaction, visible focus or assistive technology output. `docs/COMPLIANCE.md` records audit scope and ownership exceptions; closing audit and final verdict are being completed by A0. These reports describe prior agents' evidence, not tests run by this reviewer.
+
+## Quality gate boundaries
+
+G1 passes independently. Recorded QA supports limited G2–G5, G7 and G9, with explicit caveats in `docs/TEST_REPORT.md`; G6 has this review's APPROVE and no open Major or Blocker. G8 is **not fully established**: axe left contrast incomplete, additional sampling is bounded, and complete keyboard/assistive technology coverage is not shown. G10 README source/evidence review is complete within the above limits; live terms and deployment remain unverified. G11 closing compliance audit is pending the lead. Responsive clipping heuristics and screenshots are not an exhaustive visual review; real device behavior remains open.
+
+## AGENT REPORT
+
+1. **Agent / model and effort:** A6 independent reviewer. GPT-6.1-Terra as reported by runtime; xhigh requested, actual effort unknown.
+2. **Summary:** Reviewed the current commit, deferred startup, README and documented QA. All six earlier findings remain fixed. Found one Minor startup connectivity race; verdict **APPROVE** with no open Blocker or Major. Full quality-gate and accessibility sign-off is not implied.
+3. **Files created or modified:** `docs/reviews/REVIEW_3.md` — independent review, evidence, finding, verdict and agent report.
+4. **Deviations from `docs/ARCHITECTURE.md`:** None in authorized review scope; product connectivity race is reported above. No product files changed.
+5. **Change requests for other owners:** A5: reconcile connectivity around deferred bootstrap (`js/main.js:48,121-127,301-302`) and test transitions during a delayed import. A0 and QA: complete pending compliance and remaining accessibility, visual and real-device verification; retain evidence limitations in release decisions.
+6. **Checks actually run:**
+   - `.\.tools\node\node.exe --test tests/unit` → exit 0, **54 passed, 0 failed, 0 skipped**, 1221 ms.
+   - `git rev-parse HEAD`, `git log -6 --oneline`, `git status --short`, `git diff --stat e59d025 -- index.html css js assets` → HEAD `254dc8e`; no product-tree diff from e59d025; pre-existing `docs/FINAL_REPORT.md` edit.
+   - `rg -n 'innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function' js index.html` → no matches; `rg` URL, geolocation, rAF and observer inventory → three source API origins plus attribution and SVG namespace URLs.
+   - Inline `.\.tools\node\node.exe -` script read README Markdown relative links and used filesystem existence checks → **13 links, 0 missing**; recursively summed `js`, `css`, `assets` → **308332 + 43890 + 10873 = 363095 bytes**. The same script calculated the sRGB token ratios above.
+   - `git diff --stat a466a80 e59d025 -- js css index.html` and source/test/report searches and reads → four product paths changed across bootstrap optimization; inspected prior six fixes and current QA evidence.
+   - One `Get-Content docs/agents/keyboard.md` failed because the file does not exist; subsequently inspected `docs/agents/keyboard.json`. One `rg` wildcard operand `docs/agents/keyboard*` produced a Windows path syntax error; the explicit JSON file was read instead.
+7. **Not done / not verified:** No browser launched, installs, live network, physical devices, actual permission prompt, screen reader, complete keyboard walkthrough, deployment or full visual audit. No independent Lighthouse or pixel sampling. Current external API terms and the reported startup race were not runtime-tested. QA reports, lead measurements and review 2 regression results were read as existing evidence, not rerun.
+8. **Known issues and risks:** Startup connectivity race above; solar fallback can use an old observation when events are unavailable; sampled accessibility and performance evidence has stated scope and cannot establish every state or device. A0's closing audit remains pending.
