@@ -84,7 +84,7 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.tools\browsers"
 .\.tools\node\node.exe tests/qa/frame-times.cjs
 ```
 
-- **Unit suite** recorded 54 passes. **Functional QA** covered feature, failure and cache flows in headless Edge on Windows, with 15 scenario passes and a separate passing live Tokyo comparison.
+- **Unit suite** recorded 54 passes. **Functional QA** covered feature, failure and cache flows in headless Edge on Windows, with 16 scenario passes and a separate passing live Tokyo comparison.
 - **Matrix QA** captured both themes at 12 viewport sizes in headless Edge. Firefox and WebKit coverage consists of headless initial-page smoke tests at 390 × 844. Physical devices, real location permission prompts and screen readers remain unverified.
 - **Frame timing** samples 180 animation-frame intervals in the forced rain scene in headless Edge. [QA report and results](docs/TEST_REPORT.md)
 

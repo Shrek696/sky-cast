@@ -1,15 +1,50 @@
 {
-  "started": "2026-12-20T02:27:02.759Z",
+  "started": "2026-12-20T02:41:45.844Z",
   "checks": [
     {
       "name": "F1 F4 F5 F6 F7 F8: fixture forecast and details",
       "result": "PASS",
       "evidence": {
-        "current": "Stockholm\n\nSweden\nSun 20 Dec · 03:27\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city",
+        "current": "Stockholm\n\nSweden\nSun 20 Dec · 03:41\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city",
         "details": "Weather details\nSunrise & sunset\n08:42 - 14:47\n\nNight - Daylight 6h 5m\n\nWind\nN\nE\nS\nW\n4 km/h\n\nFrom N (358°) - Gusts 9 km/h\n\nUV index\n0\n\nLow - Minimal protection needed\n\nHumidity\n96 %\n\nRelative humidity\n\nPressure\n1002 hPa\n\nSea level pressure\n\nPrecipitation\n0.2 mm\n\nToday - Precipitation chance 36 %",
         "hourlyCount": 24,
         "dailyCount": 7,
         "source": "intercepted Stockholm raw fixture"
+      }
+    },
+    {
+      "name": "Rounding: UV 0.25, precipitation and negative temperature ties",
+      "result": "PASS",
+      "evidence": {
+        "raw": {
+          "temperature": -2.5,
+          "feels": -0.5,
+          "low": -1.5,
+          "uv": 0.25,
+          "precipitation": 1.25
+        },
+        "expected": {
+          "temperature": "-3°",
+          "feels": "-1°",
+          "low": "-2°",
+          "uv": "0.3",
+          "precipitation": "1.3 mm"
+        },
+        "actual": {
+          "temperature": "-3°",
+          "high": "5°",
+          "low": "-2°",
+          "feels": "-1°",
+          "sun": "08:42 - 14:47",
+          "humidity": "96 %",
+          "pressure": "1002 hPa",
+          "wind": "4 km/h",
+          "gusts": "9 km/h",
+          "direction": "358°",
+          "uv": "0.3",
+          "precipitation": "1.3 mm",
+          "probability": "36 %"
+        }
       }
     },
     {
@@ -161,8 +196,8 @@
     "failures": [],
     "csp": [],
     "ui": {
-      "current": "Tokyo\n\nJapan\nSun 20 Dec · 11:27\n\n3°\n\nDense drizzle\n\nHigh\n6°\nLow\n1°\nFeels like\n0°\n\nUpdated just now",
-      "details": "Weather details\nSunrise & sunset\n06:46 - 16:30\n\nDaylight 9h 44m\n\nWind\nN\nE\nS\nW\n7 km/h\n\nFrom NNE (18°) - Gusts 26 km/h\n\nUV index\n0.3\n\nLow - Minimal protection needed\n\nHumidity\n92 %\n\nRelative humidity\n\nPressure\n1023 hPa\n\nSea level pressure\n\nPrecipitation\n25 mm\n\nToday - Precipitation chance 100 %",
+      "current": "Tokyo\n\nJapan\nSun 20 Dec · 11:41\n\n3°\n\nDense drizzle\n\nHigh\n6°\nLow\n1°\nFeels like\n0°\n\nUpdated just now",
+      "details": "Weather details\nSunrise & sunset\n06:46 - 16:30\n\nDaylight 9h 44m\n\nWind\nN\nE\nS\nW\n7 km/h\n\nFrom NNE (18°) - Gusts 26 km/h\n\nUV index\n0.3\n\nLow - Minimal protection needed\n\nHumidity\n93 %\n\nRelative humidity\n\nPressure\n1023 hPa\n\nSea level pressure\n\nPrecipitation\n25 mm\n\nToday - Precipitation chance 100 %",
       "hourly": "Next 24 hours\nNow\nLight rain\n3°\n100%\n12:00\nDense drizzle\n3°\n100%\n13:00\nLight rain\n2°\n100%\n14:00\nLight rain\n1°\n100%\n15:00\nLight rain\n1°\n100%\n16:00\nLight rain\n1°\n100%\n17:00\nModerate rain\n1°\n100%\n18:00\nLight rain\n1°\n100%\n19:00\nLight rain\n1°\n100%\n20:00\nLight rain\n1°\n100%\n21:00\nModerate drizzle\n1°\n100%\n22:00\nModerate drizzle\n1°\n100%\n23:00\nModerate drizzle\n1°\n100%\n00:00\nModerate drizzle\n1°\n100%\n01:00\nModerate drizzle\n1°\n100%\n02:00\nOvercast\n1°\n100%\n03:00\nOvercast\n1°\n98%\n04:00\nOvercast\n2°\n87%\n05:00\nPartly cloudy\n2°\n73%\n06:00\nPartly cloudy\n2°\n63%\n07:00\nPartly cloudy\n2°\n60%\n08:00\nPartly cloudy\n2°\n61%\n09:00\nPartly cloudy\n3°\n63%\n10:00\nOvercast\n3°\n66%",
       "daily": "7-day forecast\nToday\n100%\n1°\n6°\nMon\n100%\n1°\n6°\nTue\n2%\n1°\n9°\nWed\n20%\n-1°\n10°\nThu\n40%\n4°\n14°\nFri\n70%\n4°\n6°\nSat\n25%\n-1°\n13°"
     },
@@ -171,20 +206,20 @@
       "timezone": "Asia/Tokyo",
       "utc_offset_seconds": 32400,
       "current": {
-        "time": 1797732900,
+        "time": 1797733800,
         "interval": 900,
-        "temperature_2m": 3.1,
-        "apparent_temperature": 0.3,
+        "temperature_2m": 3,
+        "apparent_temperature": 0.2,
         "weather_code": 55,
-        "wind_speed_10m": 6.8,
-        "wind_gusts_10m": 26.3,
+        "wind_speed_10m": 7.2,
+        "wind_gusts_10m": 25.9,
         "wind_direction_10m": 18,
-        "relative_humidity_2m": 92,
-        "pressure_msl": 1022.9,
+        "relative_humidity_2m": 93,
+        "pressure_msl": 1022.7,
         "precipitation": 0.28,
         "precipitation_probability": 100,
-        "uv_index": 0.3,
-        "cloud_cover": 93,
+        "uv_index": 0.25,
+        "cloud_cover": 96,
         "is_day": 1
       },
       "dailyIndex": 0,
@@ -204,17 +239,31 @@
         "feels": "0°",
         "high": "6°",
         "low": "1°",
-        "sunrise": "06:46",
-        "sunset": "16:30",
-        "humidity": "92 %",
+        "sun": "06:46 - 16:30",
+        "humidity": "93 %",
         "pressure": "1023 hPa",
         "wind": "7 km/h",
-        "gusts": "Gusts 26 km/h",
+        "gusts": "26 km/h",
         "direction": "18°",
         "uv": "0.3",
         "precipitation": "25 mm",
-        "probability": "chance 100 %"
+        "probability": "100 %"
       }
+    },
+    "rendered": {
+      "temperature": "3°",
+      "high": "6°",
+      "low": "1°",
+      "feels": "0°",
+      "sun": "06:46 - 16:30",
+      "humidity": "93 %",
+      "pressure": "1023 hPa",
+      "wind": "7 km/h",
+      "gusts": "26 km/h",
+      "direction": "18°",
+      "uv": "0.3",
+      "precipitation": "25 mm",
+      "probability": "100 %"
     },
     "result": "PASS"
   },
@@ -225,9 +274,9 @@
     "base": "http://127.0.0.1:8765/sky-cast/",
     "fixture": "tests/fixtures/open-meteo-stockholm.json"
   },
-  "finished": "2026-12-20T02:27:37.755Z",
+  "finished": "2026-12-20T02:42:22.844Z",
   "counts": {
-    "pass": 15,
+    "pass": 16,
     "fail": 0
   }
 }

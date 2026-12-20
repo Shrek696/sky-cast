@@ -24,6 +24,34 @@ async function mockWeather(page, behavior = () => ({ status: 200, json: fixture 
   });
 }
 async function ready(page) { await page.goto(BASE); await page.locator('.sc-hero__temp').waitFor({ state: 'visible' }); }
+// Hero temperatures round half away from zero; detail widgets use fixed-decimal formatting.
+function heroNumber(value) {
+  const rounded = Math.floor(Math.abs(value) + 0.5);
+  return String(value < 0 && rounded ? -rounded : rounded);
+}
+function detailNumber(value, digits = 0) {
+  return String(Number(value.toFixed(digits)));
+}
+async function widgetText(page, heading, selector) {
+  return page.locator('.sc-widget').filter({ has: page.getByRole('heading', { name: heading, exact: true }) }).locator(selector).innerText();
+}
+async function renderedValues(page) {
+  const meta = page.locator('#current .sc-hero__meta-value');
+  const windDetail = await widgetText(page, 'Wind', '.sc-widget__detail');
+  const precipitationDetail = await widgetText(page, 'Precipitation', '.sc-widget__detail');
+  return {
+    temperature: await page.locator('.sc-hero__temp').innerText(),
+    high: await meta.nth(0).innerText(), low: await meta.nth(1).innerText(), feels: await meta.nth(2).innerText(),
+    sun: await widgetText(page, 'Sunrise & sunset', '.sc-widget__value'),
+    humidity: await widgetText(page, 'Humidity', '.sc-widget__value'),
+    pressure: await widgetText(page, 'Pressure', '.sc-widget__value'),
+    wind: await widgetText(page, 'Wind', '.sc-widget__value'),
+    gusts: windDetail.match(/Gusts (.+)$/)?.[1], direction: windDetail.match(/\((\d+\u00b0)\)/)?.[1],
+    uv: await widgetText(page, 'UV index', '.sc-widget__value'),
+    precipitation: await widgetText(page, 'Precipitation', '.sc-widget__value'),
+    probability: precipitationDetail.match(/chance (.+)$/)?.[1]
+  };
+}
 async function live() {
   const { context, page } = await setup();
   await page.addInitScript(() => { window.__csp = []; document.addEventListener('securitypolicyviolation', e => window.__csp.push({ directive: e.violatedDirective, blocked: e.blockedURI })); });
@@ -44,9 +72,19 @@ async function live() {
     const offset = tokyo.utc_offset_seconds;
     const day = Math.floor((tokyo.current.time + offset) / 86400) * 86400 - offset;
     const index = tokyo.daily.time.indexOf(day);
-    const expected = { temperature: `${Math.round(tokyo.current.temperature_2m)}°`, feels: `${Math.round(tokyo.current.apparent_temperature)}°`, high: `${Math.round(tokyo.daily.temperature_2m_max[index])}°`, low: `${Math.round(tokyo.daily.temperature_2m_min[index])}°`, sunrise: localTime(tokyo.daily.sunrise[index]), sunset: localTime(tokyo.daily.sunset[index]), humidity: `${Math.round(tokyo.current.relative_humidity_2m)} %`, pressure: `${Math.round(tokyo.current.pressure_msl)} hPa`, wind: `${Math.round(tokyo.current.wind_speed_10m)} km/h`, gusts: `Gusts ${Math.round(tokyo.current.wind_gusts_10m)} km/h`, direction: `${Math.round(tokyo.current.wind_direction_10m)}\u00b0`, uv: String(tokyo.current.uv_index), precipitation: `${tokyo.daily.precipitation_sum[index]} mm`, probability: `chance ${Math.round(tokyo.daily.precipitation_probability_max[index])} %` };
+    assert.ok(index >= 0, 'Tokyo current day exists in daily response');
+    const expected = {
+      temperature: `${heroNumber(tokyo.current.temperature_2m)}\u00b0`, feels: `${heroNumber(tokyo.current.apparent_temperature)}\u00b0`,
+      high: `${heroNumber(tokyo.daily.temperature_2m_max[index])}\u00b0`, low: `${heroNumber(tokyo.daily.temperature_2m_min[index])}\u00b0`,
+      sun: `${localTime(tokyo.daily.sunrise[index])} - ${localTime(tokyo.daily.sunset[index])}`,
+      humidity: `${detailNumber(tokyo.current.relative_humidity_2m)} %`, pressure: `${detailNumber(tokyo.current.pressure_msl)} hPa`,
+      wind: `${detailNumber(tokyo.current.wind_speed_10m)} km/h`, gusts: `${detailNumber(tokyo.current.wind_gusts_10m)} km/h`,
+      direction: `${Math.round(tokyo.current.wind_direction_10m)}\u00b0`, uv: detailNumber(tokyo.current.uv_index, 1),
+      precipitation: `${detailNumber(tokyo.daily.precipitation_sum[index], 1)} mm`, probability: `${detailNumber(tokyo.daily.precipitation_probability_max[index])} %`
+    };
     report.live.raw = { timezone: tokyo.timezone, utc_offset_seconds: offset, current: tokyo.current, dailyIndex: index, daily: Object.fromEntries(Object.entries(tokyo.daily).map(([k,v]) => [k, v[index]])), expected };
-    for (const [field, value] of Object.entries(expected)) assert.ok((field === 'temperature' || field === 'feels' || field === 'high' || field === 'low' ? report.live.ui.current : report.live.ui.details).includes(value), `${field}: expected ${value}`);
+    report.live.rendered = await renderedValues(page);
+    for (const [field, value] of Object.entries(expected)) assert.equal(report.live.rendered[field], value, field);
     assert.equal(tokyo.timezone, 'Asia/Tokyo');
     assert.ok(report.live.ui.current.includes(localTime(Date.now()/1000)), 'Tokyo current local clock');
     assert.deepEqual(report.live.csp, []);
@@ -66,6 +104,23 @@ async function main() {
     assert.equal(await page.locator('.sc-hourly__item').count(), 24); assert.equal(await page.locator('#daily .sc-ranges__row').count(), 7);
     for (const part of ['Sunrise', 'Wind', 'Gusts', 'UV index', 'Humidity', 'Pressure', 'Precipitation', 'chance']) assert.ok(details.includes(part), part);
     await context.close(); return { current, details, hourlyCount: 24, dailyCount: 7, source: 'intercepted Stockholm raw fixture' };
+  });
+  await check('Rounding: UV 0.25, precipitation and negative temperature ties', async () => {
+    const { context, page } = await setup();
+    const roundedFixture = structuredClone(fixture);
+    roundedFixture.current.temperature_2m = -2.5;
+    roundedFixture.current.apparent_temperature = -0.5;
+    roundedFixture.current.uv_index = 0.25;
+    roundedFixture.daily.temperature_2m_min[0] = -1.5;
+    roundedFixture.daily.precipitation_sum[0] = 1.25;
+    await mockWeather(page, () => ({ status: 200, json: roundedFixture }));
+    await ready(page);
+    const actual = await renderedValues(page);
+    const expected = { temperature: `${heroNumber(-2.5)}\u00b0`, feels: `${heroNumber(-0.5)}\u00b0`, low: `${heroNumber(-1.5)}\u00b0`, uv: detailNumber(0.25, 1), precipitation: `${detailNumber(1.25, 1)} mm` };
+    assert.deepEqual(expected, { temperature: '-3\u00b0', feels: '-1\u00b0', low: '-2\u00b0', uv: '0.3', precipitation: '1.3 mm' });
+    for (const [field, value] of Object.entries(expected)) assert.equal(actual[field], value, field);
+    await context.close();
+    return { raw: { temperature: -2.5, feels: -0.5, low: -1.5, uv: 0.25, precipitation: 1.25 }, expected, actual };
   });
   await check('F2: empty, short, literal, no results and keyboard selection', async () => {
     const { context, page } = await setup(); await mockWeather(page);
@@ -124,6 +179,7 @@ async function main() {
     fail=true; await page.evaluate(() => { Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => true }); window.dispatchEvent(new Event('online')); }); await page.getByText(/Could not refresh. Showing the forecast/).waitFor({timeout:10000}); const failed=await page.locator('#banner').innerText(); const before=calls; fail=false; await page.locator('#banner').getByRole('button',{name:'Try again'}).click(); await page.waitForFunction(()=>document.querySelector('#banner').hidden); assert.ok(calls>before); await context.close(); return {offline,failed,calls};
   });
   report.finished = new Date().toISOString(); report.counts = { pass: report.checks.filter(x=>x.result==='PASS').length, fail: report.checks.filter(x=>x.result==='FAIL').length };
-  fs.writeFileSync('docs/qa/functional-results.json', JSON.stringify(report,null,2)); await browser.close(); console.log(JSON.stringify({counts:report.counts,live:report.live.result},null,2));
+  fs.writeFileSync('docs/qa/functional-results.json', JSON.stringify(report,null,2)); await browser.close(); console.log(JSON.stringify({counts:report.counts,live:report.live.result,liveError:report.live.error},null,2));
+  if (report.counts.fail || report.live.result !== 'PASS') process.exitCode = 1;
 }
 main().catch(async error => { console.error(error); report.fatal=String(error.stack||error); fs.writeFileSync('docs/qa/functional-results.json',JSON.stringify(report,null,2)); if(browser) await browser.close(); process.exitCode=1; });

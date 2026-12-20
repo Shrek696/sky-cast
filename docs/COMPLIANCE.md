@@ -97,3 +97,18 @@ All claims above concern work through 36045a1. The next section covers the closi
 | A0 for A5 | PASS, [authorized takeover](agents/takeover.md) | PASS, only listener timing changed | PASS, no new sinks | PASS, [before and after](agents/connectivity.json) and [harness](agents/verification.md) | PASS, GPT-6.3-Astra xhigh | PASS |
 
 `git diff --name-only 254dc8e 726f214` found 11 A0 paths, including seven whitespace-only normalizations, the supplemental verification listings, log, audit and review record. A6 wrote the single review. `git diff --name-only 726f214 b44f565` returned only js/main.js. The only shipped change since the approved product is a relocation of two existing statements. No new scripts, strings, endpoints or dependencies. The review approved the previous revision with a Minor finding. A0 fixed and tested it separately. The [most recent loading run](agents/performance-final.json) has 61 requests to loopback and the forecast provider, with no error responses.
+
+## Final evidence archive
+
+`git diff --name-only b44f565 8aceaca` returned seven A0 files and README.md, whose only change was a corrected apostrophe in the owner's approval sentence. No change in meaning. A0 added the [lead index](agents/reports/A0-lead.md) to identify command logs, direct responsibilities and paths. These additions do not change any product code. The [live UV check](agents/uv-before.json) uncovered a false negative in the test. The browser displayed 0.3 for a reading of 0.25, consistent with the one-decimal format. A7 was assigned the test correction and event regression check.
+
+## Closing functional evidence and sign-off
+
+The closing diff from 8aceaca includes the five paths in [A7's report](agents/reports/A7-rounding.md). These are tests/e2e/qa-functional.cjs, docs/TEST_REPORT.md, docs/qa/FUNCTIONAL.md, docs/qa/functional-results.json and docs/qa/targeted-regression-results.json. The five lead paths cover this audit, the progress log, the delivery report, the lead record and the A7 task record. The sole A5 path is README.md, where the lead synchronized the scenario count with the rerun after independent review. No executable product files changed after b44f565.
+
+| Role | Ownership | Forbidden dependencies | Unsafe sinks | Reporting | Model and effort | No publication |
+| --- | --- | --- | --- | --- | --- | --- |
+| A7 final rerun | PASS, five QA paths | PASS, existing ignored tools only | PASS, no product changes | PASS, all eight items, command results, UTF-8 correction and limits reported | PASS for model, GPT-6.1-Terra high requested, Terra confirmed and high self-reported | PASS |
+| A0 closing | PASS, report paths plus the count update documented above | PASS, no new dependency | PASS, source grep unchanged | PASS, [lead record](agents/reports/A0-lead.md) | PASS, GPT-6.3-Astra xhigh | PASS, local commits only |
+
+A0 checked the 16 passing scenario records and Tokyo PASS, the two 200 responses and both passing connectivity transitions. A0 repeated 54 unit tests, all passing. The original contrast, live-error, quota and effort limitations remain recorded. Audit complete with the stated exceptions.

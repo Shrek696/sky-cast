@@ -1,0 +1,79 @@
+{
+  "liveRoundingBefore": {
+    "source": ".tools/functional-final.json",
+    "result": "FAIL or unavailable",
+    "error": "AssertionError [ERR_ASSERTION]: uv: expected 0.25",
+    "rawUv": 0.25,
+    "expectedUv": "0.25",
+    "details": "Weather details\nSunrise & sunset\n06:46 - 16:30\n\nDaylight 9h 44m\n\nWind\nN\nE\nS\nW\n7 km/h\n\nFrom NNE (18°) - Gusts 26 km/h\n\nUV index\n0.3\n\nLow - Minimal protection needed\n\nHumidity\n93 %\n\nRelative humidity\n\nPressure\n1023 hPa\n\nSea level pressure\n\nPrecipitation\n25 mm\n\nToday - Precipitation chance 100 %"
+  },
+  "connectivityBefore": {
+    "revision": "e59d025",
+    "results": [
+      {
+        "initiallyOnline": false,
+        "nowOnline": true,
+        "forecasts": 0,
+        "offlineMessage": true,
+        "hours": 0,
+        "errors": [],
+        "pass": false
+      },
+      {
+        "initiallyOnline": true,
+        "nowOnline": false,
+        "forecasts": 1,
+        "offlineMessage": false,
+        "hours": 24,
+        "errors": [],
+        "pass": false
+      }
+    ]
+  },
+  "connectivityA0After": {
+    "revision": "b44f565",
+    "results": [
+      {
+        "initiallyOnline": false,
+        "nowOnline": true,
+        "forecasts": 1,
+        "offlineMessage": false,
+        "hours": 24,
+        "errors": [],
+        "pass": true
+      },
+      {
+        "initiallyOnline": true,
+        "nowOnline": false,
+        "forecasts": 1,
+        "offlineMessage": true,
+        "hours": 24,
+        "errors": [],
+        "pass": true
+      }
+    ]
+  },
+  "connectivityA7After": {
+    "revision": "b44f565",
+    "results": [
+      {
+        "initiallyOnline": false,
+        "nowOnline": true,
+        "forecasts": 1,
+        "offlineMessage": false,
+        "hours": 24,
+        "errors": [],
+        "pass": true
+      },
+      {
+        "initiallyOnline": true,
+        "nowOnline": false,
+        "forecasts": 1,
+        "offlineMessage": true,
+        "hours": 24,
+        "errors": [],
+        "pass": true
+      }
+    ]
+  }
+}
