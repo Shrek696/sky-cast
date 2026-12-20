@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-scene-lab="true" data-scene-tone="bright">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SkyCast Scene Lab</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/atmosphere.css">
+  <script type="module" src="../js/scenes/scene-lab.js"></script>
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+
+  <main class="sc-lab__shell">
+    <header class="sc-lab__hero">
+      <p class="sc-lab__kicker">SkyCast Scene Lab</p>
+      <h1 class="sc-lab__title" id="lab-scene-name">Partly Cloudy · Day</h1>
+      <p class="sc-lab__meta" id="lab-scene-meta">17°C · Cloud cover 46% · Wind 14 km/h</p>
+    </header>
+
+    <section class="sc-lab__panel" aria-label="Scene controls and telemetry">
+      <div class="sc-lab__toolbar">
+        <div class="sc-lab__controls">
+          <label for="lab-select" class="sc-lab__stat-label">Preset</label>
+          <select id="lab-select" class="sc-lab__select"></select>
+          <button type="button" id="lab-reduced" class="sc-lab__button" aria-pressed="false">Reduced motion: Off</button>
+          <button type="button" id="lab-pause" class="sc-lab__button" aria-pressed="false">Pause</button>
+          <button type="button" id="lab-stress" class="sc-lab__button">Cycle all 36</button>
+        </div>
+
+        <div class="sc-lab__stats" aria-live="polite">
+          <span><span class="sc-lab__stat-label">Frame</span><span class="sc-lab__stat-value" id="lab-frame-ms">-- ms</span></span>
+          <span><span class="sc-lab__stat-label">Peak</span><span class="sc-lab__stat-value" id="lab-peak-ms">-- ms</span></span>
+          <span><span class="sc-lab__stat-label">FPS</span><span class="sc-lab__stat-value" id="lab-fps">--</span></span>
+          <span><span class="sc-lab__stat-label">Tone</span><span class="sc-lab__stat-value" id="lab-tone">bright</span></span>
+          <span><span class="sc-lab__stat-label">Nodes</span><span class="sc-lab__stat-value" id="lab-nodes">0</span></span>
+        </div>
+      </div>
+
+      <div id="lab-preset-grid" class="sc-lab__grid" role="group" aria-label="All 36 weather scene presets"></div>
+    </section>
+  </main>
+</body>
+</html>

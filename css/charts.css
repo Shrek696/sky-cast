@@ -1,0 +1,22 @@
+.sc-chart { min-width: 0; position: relative; color: var(--sc-text); }
+.sc-chart svg { display: block; width: 100%; height: 220px; touch-action: pan-y; }
+.sc-chart__grid { stroke: var(--sc-border); stroke-width: 1; }
+.sc-chart__line { fill: none; stroke: var(--sc-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1200; animation: sc-chart-draw 1s ease-out both; }
+.sc-chart__line--1 { stroke: var(--sc-muted); stroke-width: 2; stroke-dasharray: 5 5; animation: none; }
+.sc-chart__dot { fill: var(--sc-accent); }
+.sc-chart__crosshair { stroke: var(--sc-muted); stroke-width: 1; stroke-dasharray: 3 4; }
+.sc-chart__axis { fill: var(--sc-muted); font-size: 11px; }
+.sc-chart__tooltip-area { display: flex; justify-content: flex-start; align-items: center; min-height: 3.5rem; min-width: 0; }
+.sc-chart__tooltip-area--right { justify-content: flex-end; }
+.sc-chart__tooltip { box-sizing: border-box; max-width: min(16rem, 100%); overflow-wrap: anywhere; padding: .4rem .6rem; border: 1px solid var(--sc-border); border-radius: .5rem; background: var(--sc-surface); color: var(--sc-text); font-size: .75rem; pointer-events: none; }
+@keyframes sc-chart-draw { from { stroke-dashoffset: 1200; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .sc-chart__line { animation: none; } }
+html[data-motion="off"] .sc-chart__line { animation: none; }
+.sc-ranges { display: grid; gap: .55rem; }
+.sc-ranges__row { display: grid; grid-template-columns: 2.8rem 1.5rem 2.6rem 2rem minmax(1.5rem, 1fr) 2rem; align-items: center; gap: .3rem; font-size: .85rem; }
+.sc-ranges__icon { width: 1.4rem; height: 1.4rem; }
+.sc-ranges__track { position: relative; height: .4rem; background: var(--sc-track); border-radius: 1rem; }
+.sc-ranges__bar { position: absolute; left: var(--range-start); width: var(--range-width); min-width: 3px; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #70b9ef, #f8b679); }
+.sc-ranges__marker { position: absolute; left: var(--marker-position); top: 50%; width: .55rem; height: .55rem; border: 2px solid var(--sc-surface); border-radius: 50%; background: var(--sc-text); transform: translate(-50%, -50%); }
+.sc-ranges__rain { color: var(--sc-muted); font-size: .75rem; }
+@media (max-width: 350px) { .sc-ranges__row { gap: .15rem; grid-template-columns: 2.5rem 1.25rem 2.25rem 1.8rem minmax(1rem, 1fr) 1.8rem; font-size: .75rem; } }

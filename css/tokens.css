@@ -1,0 +1,42 @@
+:root {
+  color-scheme: light;
+  --sc-font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --sc-text: #112648;
+  --sc-muted: #344967;
+  --sc-accent: #1056b0;
+  --sc-surface: rgb(244 249 255 / 90%);
+  --sc-solid: #f3f8ff;
+  --sc-inset: rgb(34 79 133 / 9%);
+  --sc-border: rgb(60 88 135 / 20%);
+  --sc-hairline: rgb(255 255 255 / 69%);
+  --sc-track: #c6d6ec;
+  --sc-focus: #164cbb;
+  --sc-hero-text: #fff;
+  --sc-veil: .62;
+  --sc-radius: 1.4rem;
+  --sc-gap: clamp(.85rem, 1.4vw, 1.25rem);
+  --sc-padding: clamp(1rem, 1.65vw, 1.5rem);
+  --sc-gutter: clamp(1rem, 4vw, 5rem);
+  --sc-shadow: 0 15px 48px rgb(3 23 48 / 12%), 0 2px 6px rgb(3 23 48 / 4%);
+  --sc-glass: blur(25px) saturate(135%);
+  --sc-ease: cubic-bezier(.2, .75, .25, 1);
+  --sc-speed: 180ms;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sc-text: #f3f8ff;
+  --sc-muted: #c3d6ee;
+  --sc-accent: #97d8ff;
+  --sc-surface: rgb(14 32 59 / 86%);
+  --sc-solid: #10233e;
+  --sc-inset: rgb(173 205 255 / 12%);
+  --sc-border: rgb(190 214 245 / 19%);
+  --sc-hairline: rgb(204 228 255 / 20%);
+  --sc-track: #375070;
+  --sc-focus: #a4dfff;
+  --sc-shadow: 0 16px 38px rgb(0 9 31 / 18%), inset 0 1px rgb(255 255 255 / 4%);
+}
+:root[data-scene-tone="dim"] { --sc-veil: .60; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-theme] { --sc-surface: var(--sc-solid); }
+}

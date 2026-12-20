@@ -1,0 +1,24 @@
+.sc-widget { display: grid; gap: .5rem; min-width: 0; color: var(--sc-text); }
+.sc-widget__heading { margin: 0; font-size: .85rem; color: var(--sc-muted); font-weight: 600; }
+.sc-widget__value { font-size: 1.4rem; font-weight: 600; }
+.sc-widget__detail { margin: 0; color: var(--sc-muted); font-size: .8rem; }
+.sc-widget__visual { position: relative; height: 4.5rem; color: var(--sc-accent); }
+.sc-widget__ring { width: 4.5rem; border-radius: 50%; background: conic-gradient(var(--sc-accent) var(--amount), var(--sc-track) 0); }
+.sc-widget__ring::after { content: ''; position: absolute; inset: .5rem; background: var(--sc-surface); border-radius: 50%; }
+.sc-widget__uv { height: .6rem; margin: 1.95rem 0; border-radius: 1rem; background: linear-gradient(90deg, #70b781, #eac465, #e97962, #a777cd); }
+.sc-widget__uv::after { content: ''; position: absolute; left: var(--amount); top: 50%; width: .8rem; height: .8rem; border: 2px solid var(--sc-surface); border-radius: 50%; background: var(--sc-text); transform: translate(-50%, -50%); transition: left .5s ease; }
+.sc-widget__pressure { height: 2.25rem; width: 4.5rem; margin-top: 2.25rem; border: .4rem solid var(--sc-track); border-bottom: 0; border-radius: 5rem 5rem 0 0; }
+.sc-widget__pressure::after { content: ''; position: absolute; left: 50%; bottom: 0; height: 1.7rem; width: 2px; background: var(--sc-accent); transform-origin: bottom; transform: rotate(var(--pressure-angle, 0deg)); transition: transform .5s ease; }
+.sc-widget__missing::after { opacity: .25; }
+.sc-widget__compass { width: 4.5rem; border: 1px solid var(--sc-border); border-radius: 50%; font-size: .6rem; }
+.sc-widget__compass span { position: absolute; }
+.sc-widget__compass-n { top: 0; left: 46%; }.sc-widget__compass-s { bottom: 0; left: 46%; }.sc-widget__compass-e { right: 3px; top: 40%; }.sc-widget__compass-w { left: 3px; top: 40%; }
+.sc-widget__needle { inset: 20%; transform: rotate(var(--direction)); transition: transform .5s ease; }
+.sc-widget__needle::after { content: ''; position: absolute; left: 40%; top: 0; border-left: .3rem solid transparent; border-right: .3rem solid transparent; border-bottom: 1.5rem solid var(--sc-accent); }
+.sc-widget__sun svg { width: 100%; max-width: 12rem; height: 100%; overflow: visible; }
+.sc-widget__sun-path { fill: none; stroke: var(--sc-border); stroke-width: 2; stroke-dasharray: 4 4; }
+.sc-widget__sun-horizon { fill: none; stroke: var(--sc-border); stroke-width: 2; }
+.sc-widget__sun-marker { fill: #eab75d; transition: cx .5s ease, cy .5s ease; }
+.sc-widget__icon { width: 4rem; height: 4rem; }
+@media (prefers-reduced-motion: reduce) { .sc-widget *, .sc-widget *::after { transition: none; } }
+html[data-motion="off"] .sc-widget *, html[data-motion="off"] .sc-widget *::after { transition: none; }

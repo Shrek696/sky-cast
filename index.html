@@ -1,10 +1,15 @@
 <!doctype html>
 <html lang="en" data-theme="light" data-units="metric" data-scene-tone="bright" data-motion="auto">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.open-meteo.com https://geocoding-api.open-meteo.com https://photon.komoot.io; base-uri 'none'; object-src 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SkyCast</title>
+  <meta name="theme-color" content="#193859">
+  <meta name="description" content="Check current conditions, follow the next 24 hours and plan your week with SkyCast.">
+  <meta property="og:title" content="SkyCast · Weather forecast">
+  <meta property="og:description" content="Hourly and seven-day forecasts for the places you care about.">
+  <meta property="og:type" content="website">
+  <title>SkyCast · Weather forecast</title>
   <script src="js/theme-init.js"></script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/tokens.css">
@@ -17,5 +22,63 @@
   <link rel="stylesheet" href="css/atmosphere.css">
   <script type="module" src="js/main.js"></script>
 </head>
-<body></body>
+<body>
+  <a class="sc-skip" href="#app">Skip to forecast</a>
+  <div id="sky" aria-hidden="true"></div>
+  <div class="sc-scrim" aria-hidden="true"></div>
+  <div id="banner" hidden></div>
+  <header class="sc-mast sc-shell">
+    <h1 class="sc-brand">
+      <img src="assets/favicon.svg" width="46" height="42" alt="">
+      SkyCast
+    </h1>
+    <div id="search"><div class="sc-input">Search for a city</div></div>
+    <button class="sc-icon-button" id="locate" type="button" aria-label="Use my location" title="Use my location">
+      <svg class="sc-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#locate"></use></svg>
+    </button>
+    <div id="units"><span>°C / °F</span></div>
+    <button class="sc-icon-button" id="open-settings" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog">
+      <svg class="sc-icon" aria-hidden="true"><use href="assets/icons/sprite.svg#settings"></use></svg>
+    </button>
+  </header>
+  <noscript><p class="sc-shell sc-card">SkyCast needs JavaScript to load your weather forecast.</p></noscript>
+  <main id="app" class="sc-shell" tabindex="-1">
+    <section id="current" aria-label="Current weather">
+      <div class="sc-hero"><h2 class="sc-hero__city">Stockholm</h2><span class="sc-skeleton sc-hero__skeleton-temp"></span></div>
+    </section>
+    <div class="sc-board">
+      <div class="sc-places">
+        <div id="welcome"><div class="sc-card"><h2 class="sc-heading">Welcome to SkyCast</h2>Search for a city to begin.</div></div>
+        <aside class="sc-card" id="favorites" aria-label="Favorite cities">
+          <h2 class="sc-heading">Favorites</h2><p>No saved cities yet.</p>
+        </aside>
+      </div>
+      <section class="sc-card" id="hourly" aria-label="Hourly forecast">
+        <h2 class="sc-heading">Next 24 hours</h2><div class="sc-skeleton sc-placeholder"></div>
+      </section>
+      <section class="sc-card" id="daily" aria-label="Daily forecast">
+        <h2 class="sc-heading">7-day forecast</h2><div class="sc-skeleton sc-placeholder"></div>
+      </section>
+      <section class="sc-card" id="chart" aria-label="Interactive forecast chart">
+        <h2 class="sc-heading">Hourly trends</h2><div class="sc-skeleton sc-placeholder"></div>
+      </section>
+      <section id="details" aria-label="Weather details">
+        <h2 class="sc-sr-only">Weather details</h2>
+        <article class="sc-card">Sunrise &amp; sunset</article><article class="sc-card">Wind</article>
+        <article class="sc-card">UV index</article><article class="sc-card">Humidity</article>
+        <article class="sc-card">Pressure</article><article class="sc-card">Precipitation</article>
+      </section>
+    </div>
+  </main>
+  <footer class="sc-footer sc-shell">
+    <span>Weather adapted from <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+    (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</span>
+    <span>Places by <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> and
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> via
+    <a href="https://photon.komoot.io/" target="_blank" rel="noopener noreferrer">Photon</a></span>
+  </footer>
+  <dialog id="settings" aria-label="Settings"></dialog>
+  <div id="status" class="sc-sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" hidden></div>
+</body>
 </html>

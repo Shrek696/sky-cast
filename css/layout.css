@@ -1,0 +1,116 @@
+.sc-shell {
+  width: min(81rem, 100% - max(var(--sc-gutter), env(safe-area-inset-left)) - max(var(--sc-gutter), env(safe-area-inset-right)));
+  margin-inline: auto;
+  position: relative;
+}
+.sc-scrim {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(5 23 50 / var(--sc-veil)) 0 max(35%, 26rem), transparent 85%),
+    linear-gradient(180deg, rgb(7 22 49 / 30%), transparent 26%, transparent 54%, rgb(3 14 35 / 30%));
+}
+.sc-mast {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "brand units settings" "search search locate";
+  gap: .75rem .5rem;
+  padding-top: max(1.05rem, env(safe-area-inset-top));
+  z-index: 30;
+}
+.sc-brand {
+  grid-area: brand;
+  color: white;
+  font-size: clamp(1.15rem, 3.2vw, 1.65rem);
+  font-weight: 650;
+  letter-spacing: -.045em;
+  display: flex;
+  gap: .45rem;
+  align-items: center;
+}
+.sc-brand img { width: clamp(2rem, 5vw, 2.85rem); height: auto; }
+#search { grid-area: search; min-width: 0; }
+#locate { grid-area: locate; }
+#units { grid-area: units; }
+#open-settings { grid-area: settings; }
+#banner { position: relative; z-index: 20; }
+#app { z-index: 1; }
+#current {
+  position: relative;
+  display: grid;
+  align-content: center;
+  padding-block: clamp(2rem, 5.2vh, 4rem) clamp(2rem, 5.4vh, 4rem);
+  min-height: 20rem;
+}
+.sc-board, .sc-places, #details {
+  display: grid;
+  gap: var(--sc-gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+.sc-board { grid-template-areas: "hours" "places" "days" "trends" "details"; }
+.sc-board > *, #details > * { min-width: 0; }
+.sc-places { grid-area: places; align-content: start; }
+#hourly { grid-area: hours; }
+#daily { grid-area: days; }
+#chart { grid-area: trends; }
+#details { grid-area: details; }
+.sc-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.25rem;
+  margin-block: var(--sc-gap) max(1.75rem, env(safe-area-inset-bottom));
+  padding: .35rem 1rem;
+  color: #fff;
+  background: rgb(5 23 49 / 74%);
+  border-radius: var(--sc-radius);
+  text-align: center;
+  font-size: .8125rem;
+}
+.sc-footer a, .sc-settings__link { display: inline-block; line-height: 44px; }
+@media (max-width: 43.99rem) {
+  .sc-scrim {
+    background: linear-gradient(90deg, rgb(5 19 43 / 68%), rgb(7 24 48 / 60%) 76%, rgb(8 29 60 / 42%)),
+      linear-gradient(transparent 25%, rgb(3 19 43 / 24%) 45%, transparent 90%);
+  }
+}
+@media (min-width: 39rem) {
+  #details, .sc-places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-places:has(#welcome[hidden]) { grid-template-columns: 1fr; }
+}
+@media (min-width: 44rem) {
+  .sc-mast {
+    grid-template-columns: minmax(max-content, 1fr) min(37vw, 31rem) auto minmax(max-content, 1fr) auto;
+    grid-template-areas: "brand search locate units settings";
+    gap: clamp(.55rem, 1vw, 1rem);
+    padding-top: max(1.6rem, env(safe-area-inset-top));
+  }
+  #units { justify-self: end; }
+  .sc-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "hours hours" "days trends" "places places" "details details";
+  }
+  #current { min-height: clamp(22rem, 43vh, 29rem); }
+  #details { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 67rem) {
+  .sc-board {
+    grid-template-columns: minmax(15rem, .78fr) minmax(18.5rem, 1fr) minmax(21rem, 1.37fr);
+    grid-template-areas: "places hours hours" "places days trends" "details details details";
+  }
+  .sc-places { grid-template-columns: minmax(0, 1fr); }
+}
+@media (orientation: landscape) and (max-height: 31rem) {
+  .sc-mast { padding-top: max(.6rem, env(safe-area-inset-top)); }
+  #current { padding-block: 1.25rem; min-height: auto; }
+  #current .sc-hero__temp { font-size: 5.5rem; }
+  #current .sc-hero__city { font-size: 1.7rem; }
+  #current .sc-hero { gap: .55rem; }
+}
+@media (max-width: 21rem) {
+  .sc-mast { column-gap: .3rem; }
+  .sc-brand { font-size: 1.06rem; gap: .3rem; }
+  .sc-brand img { width: 1.8rem; }
+}

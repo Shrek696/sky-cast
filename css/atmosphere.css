@@ -1,0 +1,340 @@
+/* ==========================================================================
+   SkyCast Atmosphere & Scene Layers (Owned by A3)
+   Scoped strictly to #sky and the standalone Scene Lab ([data-scene-lab]).
+   ========================================================================== */
+
+#sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: layout style paint;
+}
+
+#sky .sc-sky__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#sky .sc-sky__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: #79aee8;
+  will-change: background-image;
+}
+
+#sky .sc-sky__far-sky,
+#sky .sc-sky__landscape-host,
+#sky .sc-sky__near-sky,
+#sky .sc-sky__fog {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+#sky .sc-sky__stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  display: block;
+  opacity: 0;
+}
+
+/* Luminous sun / moon positioned in upper-right sky clear of left-aligned hero text */
+#sky .sc-sky__celestial {
+  position: absolute;
+  top: var(--sc-celestial-y, 15%);
+  right: clamp(20px, 11vw, 190px);
+  width: clamp(210px, 26vw, 390px);
+  height: clamp(210px, 26vw, 390px);
+  transform: translate(22%, -36%) scale(var(--sc-celestial-scale, 1));
+  transform-origin: center center;
+  will-change: opacity, transform;
+}
+
+#sky .sc-sky__celestial-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Illustrated alpine landscape: full-bleed SVG with peaks visible in upper 400px */
+#sky .sc-sky__landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Multi-layer parallax volumetric clouds */
+#sky .sc-sky__cloud-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+#sky .sc-sky__cloud-band--far {
+  top: 0;
+  height: 32%;
+}
+
+#sky .sc-sky__cloud-band--mid {
+  top: 4%;
+  height: 38%;
+}
+
+#sky .sc-sky__cloud-band--low {
+  top: 10%;
+  height: 44%;
+}
+
+#sky .sc-sky__cloud-track {
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+
+#sky .sc-sky__cloud-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Drifting atmospheric valley mist and lake fog ribbons */
+#sky .sc-sky__fog-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+#sky .sc-sky__fog-band--upper {
+  top: 22%;
+  height: 24%;
+}
+
+#sky .sc-sky__fog-band--mid {
+  top: 32%;
+  height: 28%;
+}
+
+#sky .sc-sky__fog-band--low {
+  top: 42%;
+  height: 32%;
+}
+
+#sky .sc-sky__fog-track {
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+
+#sky .sc-sky__fog-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Single DPR-capped particle & lightning canvas */
+#sky .sc-sky__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Narrow viewports: preserve peak framing and keep celestial disc inside frame */
+@media (max-width: 720px) {
+  #sky .sc-sky__celestial {
+    right: 6%;
+    width: clamp(160px, 44vw, 240px);
+    height: clamp(160px, 44vw, 240px);
+    transform: translate(16%, -32%) scale(var(--sc-celestial-scale, 1));
+  }
+}
+
+/* ==========================================================================
+   Scene Lab Standalone Harness (tests/scene-lab.html)
+   ========================================================================== */
+
+html[data-scene-lab] {
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+}
+
+html[data-scene-lab] body {
+  margin: 0;
+  min-height: 100vh;
+  background: transparent;
+  color: #0f172a;
+}
+
+html[data-scene-lab][data-scene-tone="dim"] body {
+  color: #f8fafc;
+}
+
+.sc-lab__shell {
+  position: relative;
+  z-index: 10;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 4vw, 40px) 48px;
+}
+
+.sc-lab__hero {
+  max-width: 440px;
+  padding: 16px 0 32px;
+}
+
+.sc-lab__kicker {
+  margin: 0 0 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.sc-lab__title {
+  margin: 0 0 8px;
+  font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.sc-lab__meta {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.sc-lab__panel {
+  margin-top: clamp(140px, 24vh, 250px);
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(248, 250, 252, 0.84);
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.14);
+}
+
+html[data-scene-lab][data-scene-tone="dim"] .sc-lab__panel {
+  background: rgba(15, 23, 42, 0.78);
+  color: #f8fafc;
+  border-color: rgba(248, 250, 252, 0.16);
+}
+
+.sc-lab__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(127, 145, 175, 0.25);
+}
+
+.sc-lab__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sc-lab__button,
+.sc-lab__select {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(100, 116, 139, 0.4);
+  background: rgba(255, 255, 255, 0.86);
+  color: #0f172a;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+html[data-scene-lab][data-scene-tone="dim"] .sc-lab__button,
+html[data-scene-lab][data-scene-tone="dim"] .sc-lab__select {
+  background: rgba(30, 41, 59, 0.9);
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.sc-lab__button[aria-pressed="true"] {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+.sc-lab__button:focus-visible,
+.sc-lab__select:focus-visible,
+.sc-lab__preset:focus-visible {
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.sc-lab__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-lab__stat-label {
+  opacity: 0.72;
+  margin-right: 4px;
+}
+
+.sc-lab__stat-value {
+  font-weight: 600;
+}
+
+.sc-lab__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 8px;
+}
+
+.sc-lab__preset {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(100, 116, 139, 0.3);
+  background: rgba(255, 255, 255, 0.65);
+  color: inherit;
+  font: inherit;
+  font-size: 0.84rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+html[data-scene-lab][data-scene-tone="dim"] .sc-lab__preset {
+  background: rgba(30, 41, 59, 0.62);
+}
+
+.sc-lab__preset[aria-pressed="true"] {
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.2);
+  font-weight: 600;
+}
