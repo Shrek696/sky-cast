@@ -20,6 +20,17 @@
   <link rel="stylesheet" href="css/charts.css">
   <link rel="stylesheet" href="css/widgets.css">
   <link rel="stylesheet" href="css/atmosphere.css">
+  <link rel="modulepreload" href="js/api/http.js">
+  <link rel="modulepreload" href="js/api/weather.js">
+  <link rel="modulepreload" href="js/core/format.js">
+  <link rel="modulepreload" href="js/core/storage.js">
+  <link rel="modulepreload" href="js/ui/controller.js">
+  <link rel="modulepreload" href="js/core/units.js">
+  <link rel="modulepreload" href="js/ui/strings.js">
+  <link rel="modulepreload" href="js/ui/dom.js">
+  <link rel="modulepreload" href="js/ui/dashboard.js">
+  <link rel="modulepreload" href="js/ui/current.js">
+  <link rel="modulepreload" href="js/core/wmo.js">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -44,7 +55,7 @@
   <noscript><p class="sc-shell sc-card">SkyCast needs JavaScript to load your weather forecast.</p></noscript>
   <main id="app" class="sc-shell" tabindex="-1">
     <section id="current" aria-label="Current weather">
-      <div class="sc-hero"><h2 class="sc-hero__city">Stockholm</h2><span class="sc-skeleton sc-hero__skeleton-temp"></span></div>
+      <div class="sc-hero"><h2 class="sc-hero__city">Forecast</h2><span class="sc-skeleton sc-hero__skeleton-temp"></span></div>
     </section>
     <div class="sc-board">
       <div class="sc-places">

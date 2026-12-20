@@ -5,19 +5,9 @@ import { solarModelAt } from './ui/solar.js';
 import { deriveScene } from './core/scene-model.js';
 import { loadPreferences, locationKey, savePreferences } from './core/storage.js';
 import { createStore } from './core/store.js';
-import { PRESETS } from './scenes/presets.js';
-import { createSceneManager } from './scenes/scene-manager.js';
 import { createController } from './ui/controller.js';
-import { createCurrentView } from './ui/current.js';
-import { createDailyView } from './ui/daily.js';
-import { createDetailsView } from './ui/details.js';
-import { createFavoritesView } from './ui/favorites.js';
 import { createFeedback } from './ui/feedback.js';
-import { createChartView, createHourlyView } from './ui/hourly.js';
-import { createSearch } from './ui/search.js';
-import { createSettingsDialog, createUnitsToggle } from './ui/settings.js';
 import { EXAMPLE_LOCATION, TEXT, describeBanner } from './ui/strings.js';
-import { createWelcomeView } from './ui/welcome.js';
 
 const CLOCK_INTERVAL_MS = 30000;
 const CRASH_TOAST_INTERVAL_MS = 10000;
@@ -89,19 +79,6 @@ function applyAppearance(root, settings, darkQuery) {
 }
 
 /**
- * Create the scene manager, or null if the scenery cannot start (the app still works without it).
- * @param {HTMLElement} sky
- * @returns {ReturnType<typeof createSceneManager>|null}
- */
-function createScenery(sky) {
-  try {
-    return createSceneManager(sky);
-  } catch {
-    return null;
-  }
-}
-
-/**
  * Show a toast when something unexpected throws, at most once per interval.
  * @param {{toast: Function}} feedback
  */
@@ -130,9 +107,9 @@ function installErrorBoundary(feedback) {
 
 /**
  * Wire everything together once the shell is ready.
- * @returns {void}
+ * @returns {Promise<void>}
  */
-function start() {
+async function start() {
   const mounts = collectMounts(document);
   const root = document.documentElement;
   const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -142,9 +119,16 @@ function start() {
   const feedback = createFeedback({ status: mounts.status, toast: mounts.toast, banner: mounts.banner });
   installErrorBoundary(feedback);
   const controller = createController({ store, feedback });
-  const scene = createScenery(mounts.sky);
+  controller.start();
+  const {
+    createCurrentView, createDailyView, createDetailsView, createFavoritesView,
+    createChartView, createHourlyView, createSearch, createSettingsDialog,
+    createUnitsToggle, createWelcomeView
+  } = await import('./ui/dashboard.js');
+  let scene = null;
   const sceneOverride = new URLSearchParams(window.location.search).get('scene');
-  const sceneLocked = typeof sceneOverride === 'string' && Object.hasOwn(PRESETS, sceneOverride);
+  let sceneLocked = false;
+  let sceneRequested = false;
   let sceneSignature = '';
 
   /** Choose a location from search, the welcome panel or a favorite, then land on the hero. */
@@ -201,6 +185,11 @@ function start() {
 
   /** Push the weather-derived scene to the scenery, skipping unchanged descriptors. */
   function renderScene(state) {
+    if (!sceneRequested && (state.weather || sceneOverride)) {
+      sceneRequested = true;
+      loadScene();
+      return;
+    }
     if (!scene || sceneLocked || !state.weather) return;
     const descriptor = deriveScene(solarModelAt(state.weather, Date.now()));
     const signature = JSON.stringify(descriptor);
@@ -321,13 +310,30 @@ function start() {
   motionQuery.addEventListener('change', () => renderMotion(store.getState().settings));
   setInterval(tickClock, CLOCK_INTERVAL_MS);
 
-  if (sceneLocked) scene?.setScene(PRESETS[sceneOverride]);
   render(store.getState(), null);
-  controller.start();
+
+  /** Download the illustration once we know which conditions to display. */
+  async function loadScene() {
+    try {
+      const [{ createSceneManager }, presets] = await Promise.all([
+        import('./scenes/scene-manager.js'),
+        sceneOverride ? import('./scenes/presets.js') : null
+      ]);
+      sceneLocked = !!presets && Object.hasOwn(presets.PRESETS, sceneOverride);
+      scene = createSceneManager(mounts.sky);
+      const state = store.getState();
+      renderMotion(state.settings);
+      if (sceneLocked) scene.setScene(presets.PRESETS[sceneOverride]);
+      else renderScene(state);
+    } catch {
+      // The static sky and the forecast remain usable if a scene module is unavailable.
+      scene?.destroy();
+      scene = null;
+      mounts.sky.replaceChildren();
+    }
+  }
 }
 
-try {
-  start();
-} catch {
+start().catch(() => {
   document.body.textContent = TEXT.startFailed;
-}
+});

@@ -3,6 +3,7 @@
   margin-inline: auto;
   position: relative;
 }
+#sky:empty { background: linear-gradient(160deg, #16314f, #47769f 60%, #91b3c9); }
 .sc-scrim {
   position: fixed;
   inset: 0;
