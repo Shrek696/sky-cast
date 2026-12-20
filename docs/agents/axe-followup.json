@@ -1,0 +1,496 @@
+{
+  "responses": [
+    [
+      "https://api.open-meteo.com/v1/forecast?latitude=59.3293&longitude=18.0686&timezone=auto&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Crelative_humidity_2m%2Cpressure_msl%2Cprecipitation%2Cprecipitation_probability%2Cuv_index%2Ccloud_cover%2Cis_day&hourly=temperature_2m%2Capparent_temperature%2Cweather_code%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Crelative_humidity_2m%2Cpressure_msl%2Cprecipitation%2Cprecipitation_probability%2Cuv_index%2Ccloud_cover%2Cis_day&daily=temperature_2m_min%2Ctemperature_2m_max%2Cweather_code%2Csunrise%2Csunset%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cuv_index_max&forecast_days=7",
+      200
+    ],
+    [
+      "https://geocoding-api.open-meteo.com/v1/search?name=qxztrvplmnbzx&language=en&count=10&format=json",
+      200
+    ],
+    [
+      "https://geocoding-api.open-meteo.com/v1/search?name=Stockholm&language=en&count=10&format=json",
+      200
+    ]
+  ],
+  "errors": [],
+  "csp": [],
+  "samples": [
+    {
+      "scope": "axe",
+      "target": "text[y=\"182.58064516129033\"]",
+      "min": 7.283,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": "text[y=\"128.38709677419354\"]",
+      "min": 7.283,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": "text[y=\"74.19354838709677\"]",
+      "min": 7.346,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": "text[y=\"20\"]",
+      "min": 7.341,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": "text[y=\"11\"]",
+      "min": 7.341,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": "text[text-anchor=\"start\"]",
+      "min": 7.283,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": "text[x=\"184.78260869565216\"]",
+      "min": 7.332,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": "text[x=\"312\"]",
+      "min": 7.405,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(6) > .sc-hourly__time",
+      "min": 7.346,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(6) > .sc-hourly__temp",
+      "min": 12.088,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(6) > .sc-hourly__rain > span",
+      "min": 7.346,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(7) > .sc-hourly__time",
+      "min": 7.36,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(7) > .sc-hourly__temp",
+      "min": 12.088,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(7) > .sc-hourly__rain > span",
+      "min": 7.346,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(8) > .sc-hourly__time",
+      "min": 7.409,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(8) > .sc-hourly__temp",
+      "min": 12.088,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(8) > .sc-hourly__rain > span",
+      "min": 7.351,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(9) > .sc-hourly__time",
+      "min": 7.477,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(9) > .sc-hourly__temp",
+      "min": 12.208,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(9) > .sc-hourly__rain > span",
+      "min": 7.419,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(10) > .sc-hourly__time",
+      "min": 7.36,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(10) > .sc-hourly__temp",
+      "min": 12.088,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(10) > .sc-hourly__rain > span",
+      "min": 7.346,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(11) > .sc-hourly__time",
+      "min": 7.409,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(11) > .sc-hourly__temp",
+      "min": 12.088,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(11) > .sc-hourly__rain > span",
+      "min": 7.351,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(12) > .sc-hourly__time",
+      "min": 7.477,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(12) > .sc-hourly__temp",
+      "min": 12.2,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(12) > .sc-hourly__rain > span",
+      "min": 7.419,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(13) > .sc-hourly__time",
+      "min": 7.36,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(13) > .sc-hourly__temp",
+      "min": 12.088,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(13) > .sc-hourly__rain > span",
+      "min": 7.346,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(14) > .sc-hourly__time",
+      "min": 7.409,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(14) > .sc-hourly__temp",
+      "min": 12.088,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(14) > .sc-hourly__rain > span",
+      "min": 7.351,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(15) > .sc-hourly__time",
+      "min": 7.477,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(15) > .sc-hourly__temp",
+      "min": 12.2,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(15) > .sc-hourly__rain > span",
+      "min": 7.419,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(16) > .sc-hourly__time",
+      "min": 7.36,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(16) > .sc-hourly__temp",
+      "min": 12.088,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(16) > .sc-hourly__rain > span",
+      "min": 7.346,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(17) > .sc-hourly__time",
+      "min": 7.409,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(17) > .sc-hourly__temp",
+      "min": 12.088,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(17) > .sc-hourly__rain > span",
+      "min": 7.351,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(18) > .sc-hourly__time",
+      "min": 7.477,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(18) > .sc-hourly__temp",
+      "min": 12.2,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(18) > .sc-hourly__rain > span",
+      "min": 7.419,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(19) > .sc-hourly__time",
+      "min": 7.36,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(19) > .sc-hourly__temp",
+      "min": 12.088,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(19) > .sc-hourly__rain > span",
+      "min": 7.346,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(20) > .sc-hourly__time",
+      "min": 7.409,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(20) > .sc-hourly__temp",
+      "min": 12.088,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(20) > .sc-hourly__rain > span",
+      "min": 7.351,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(21) > .sc-hourly__time",
+      "min": 7.477,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(21) > .sc-hourly__temp",
+      "min": 12.2,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(21) > .sc-hourly__rain > span",
+      "min": 7.419,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(22) > .sc-hourly__time",
+      "min": 7.36,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(22) > .sc-hourly__temp",
+      "min": 12.088,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(22) > .sc-hourly__rain > span",
+      "min": 7.346,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(23) > .sc-hourly__time",
+      "min": 7.409,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(23) > .sc-hourly__temp",
+      "min": 12.088,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(23) > .sc-hourly__rain > span",
+      "min": 7.351,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(24) > .sc-hourly__time",
+      "min": 7.477,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(24) > .sc-hourly__temp",
+      "min": 12.208,
+      "threshold": 4.5
+    },
+    {
+      "scope": "axe",
+      "target": ".sc-hourly__item:nth-child(24) > .sc-hourly__rain > span",
+      "min": 7.419,
+      "threshold": 4.5
+    },
+    {
+      "scope": "empty",
+      "target": ".sc-search__list",
+      "min": 8.687,
+      "threshold": 4.5
+    },
+    {
+      "scope": "results",
+      "target": ".sc-search__list",
+      "min": 11.725,
+      "threshold": 4.5
+    },
+    {
+      "scope": "results",
+      "target": ".sc-search__list",
+      "min": 7.125,
+      "threshold": 4.5
+    },
+    {
+      "scope": "results",
+      "target": ".sc-search__list",
+      "min": 14.294,
+      "threshold": 4.5
+    },
+    {
+      "scope": "results",
+      "target": ".sc-search__list",
+      "min": 8.687,
+      "threshold": 4.5
+    },
+    {
+      "scope": "results",
+      "target": ".sc-search__list",
+      "min": 14.285,
+      "threshold": 4.5
+    },
+    {
+      "scope": "results",
+      "target": ".sc-search__list",
+      "min": 8.697,
+      "threshold": 4.5
+    },
+    {
+      "scope": "results",
+      "target": ".sc-search__list",
+      "min": 14.285,
+      "threshold": 4.5
+    },
+    {
+      "scope": "results",
+      "target": ".sc-search__list",
+      "min": 8.681,
+      "threshold": 4.5
+    },
+    {
+      "scope": "results",
+      "target": ".sc-search__list",
+      "min": 14.285,
+      "threshold": 4.5
+    },
+    {
+      "scope": "results",
+      "target": ".sc-search__list",
+      "min": 8.681,
+      "threshold": 4.5
+    },
+    {
+      "scope": "results",
+      "target": ".sc-search__list",
+      "min": 14.435,
+      "threshold": 4.5
+    },
+    {
+      "scope": "results",
+      "target": ".sc-search__list",
+      "min": 8.98,
+      "threshold": 4.5
+    }
+  ],
+  "axe": {
+    "violations": [],
+    "count": 65,
+    "matched": 65,
+    "unmatched": []
+  },
+  "empty": "No cities found for “qxztrvplmnbzx”.",
+  "selected": "StockholmStockholm County, Sweden"
+}

@@ -91,3 +91,11 @@ At 1280 × 1900, the entire 1727px dashboard fit the viewport. For each visible 
 | 390 × 844 | `.tools/node/node.exe .tools/contrast-final.cjs --mobile` | 362 | 10134 | 5.406 | 0 |
 
 Each measurement included light and dark themes, all 36 scene presets and one dialog per theme. The phone measurement repeated the page at vertical offsets 0, 744, 1488, 2232 and 2612 CSS pixels. Overlapping views can count the same label more than once. The lowest mobile sample occurred in the light theme at 1488px, a compass label over the clear night scene. This separate check covers text on translucent surfaces that an automated scanner could not classify. It does not certify screen-reader output or every transient state.
+
+## Follow-up on the 65 inconclusive axe nodes
+
+A0 ran `.tools/node/node.exe .tools/axe_follow.cjs` with headless Edge, Playwright Core and axe-core at 390 × 844, light theme, reduced motion and clear-day. The Stockholm forecast was intercepted. A fresh scan returned no violations and 65 unresolved contrast targets, matching the QA count. [Raw target selectors and minimum ratios](axe-followup.json) include 8 SVG text labels on the temperature chart and 57 text elements in hours 6–24 outside the initially visible strip.
+
+The first vertical pass could reach the eight axis labels only. The final pass scrolled the hourly list horizontally as well, rejected rectangles outside the clipping region and measured all 65 distinct selectors. Each foreground was read from its computed text color or SVG fill. With glyphs hidden, the test compared the underlying pixels inside each text rectangle at one-pixel spacing, excluding the outer edge. The lowest ratio among the 65 was 7.283, above 4.5. Axe itself still reports the items as incomplete. This is separate pixel evidence for that state.
+
+The same run used two live geocoding queries. An invented city returned no matches and Stockholm returned a selectable result. ArrowDown highlighted the first Stockholm entry. Escape closed the list. Both requests returned 200. No page errors or CSP events were recorded. The empty message and 12 visible suggestion text runs passed, with minima of 8.687 and 7.125. The forecast response marked 200 in the trace came from the local fixture. No GPS was used.
