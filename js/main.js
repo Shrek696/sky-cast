@@ -119,6 +119,8 @@ async function start() {
   const feedback = createFeedback({ status: mounts.status, toast: mounts.toast, banner: mounts.banner });
   installErrorBoundary(feedback);
   const controller = createController({ store, feedback });
+  window.addEventListener('online', () => controller.setOffline(false));
+  window.addEventListener('offline', () => controller.setOffline(true));
   controller.start();
   const {
     createCurrentView, createDailyView, createDetailsView, createFavoritesView,
@@ -298,8 +300,6 @@ async function start() {
   });
   mounts.locate.addEventListener('click', () => locate(mounts.locate));
   mounts['open-settings'].addEventListener('click', () => views.settings.open(mounts['open-settings']));
-  window.addEventListener('online', () => controller.setOffline(false));
-  window.addEventListener('offline', () => controller.setOffline(true));
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
       controller.revalidate();
