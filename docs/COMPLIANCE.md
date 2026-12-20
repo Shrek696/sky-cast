@@ -42,3 +42,10 @@ git remote -v
 - External dependencies PASS. Runtime connections are confined to the three endpoints in the CSP. The other URLs are user-initiated attribution links to open-meteo.com, creativecommons.org, www.geonames.org, www.openstreetmap.org and Photon in index.html and js/ui/settings.js, and W3C SVG namespace identifiers in JS/SVG. None load scripts, media, fonts or styles. No remote asset loader. The original assets/icon.svg remains unused.
 - Tool isolation PASS. git ls-files .tools was empty. No dependency manifest or runtime modules installed into the shipped tree.
 - Local only PASS. git remote -v returned no lines. No push, publication, Pages enablement or deployment command was run. A loopback static server served the app for testing.
+
+## Wave B and product fixes
+
+- `git diff --name-only 892a846 b7583ce` produced 37 files. Six lead records and requirement/evidence notes, one A6 review and 30 A7 files matched the agent records. The initial QA script had a trailing blank line corrected in the re-run. Three external failures were recorded without their request URLs, so the exact original origin cannot be reconstructed.
+- `git diff --name-only b7583ce a466a80` classified 13 paths. A0 2 documentation files, A1 4 implementation/test files, A2 1 CSS file and A5 6 UI files. A0 acted for the two exhausted owners. No other owner paths changed.
+- `.tools/node/node.exe --experimental-vm-modules .tools/check-contract.mjs` linked 47 modules without executing DOM code, checked 36 public exports, 17 mounts, 26 symbol IDs, CSP and the combined budget. No issues at a466a80. 307632 bytes JS, 43807 CSS, 10873 assets, 362312 combined. HTML 5081 bytes separately.
+- [A6 initial](agents/reports/A6-review.md) identified two Major and four Minor issues. [A1 response](agents/reports/A1-fix.md) covered the data defect. [A7 initial](agents/reports/A7-initial.md) was incomplete. [A7 matrix](agents/reports/A7-matrix.md) extended the coverage and replaced error-state captures with a deterministic forecast fixture.

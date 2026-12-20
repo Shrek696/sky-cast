@@ -1,43 +1,233 @@
 {
-  "initial": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:07\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n03:00\n09:00\n15:00\n20:00\n02:00\n03:00: 4 °C, feels like 2 °C\nWeather details\nSunrise & sunset\n08:42 - 14:47\n\nNight - Daylight 6h 5m\n\nWind\nN\nE\nS\nW\n5 km/h\n\nFrom N (357°) - Gusts 10 km/h\n\nUV index\n0\n\nLow - Minimal protection needed\n\nHumidity\n95 %\n\nRelative humidity\n\nPressure\n1002 hPa\n\nSea level pressure\n\nPrecipitation\n0.2 mm\n\nToday - Precipitation chance 36 %\n\nWeather adapted from Open-Meteo (CC BY 4.0)\nPlaces by GeoNames and © OpenStreetMap contributors via Photon",
-  "controls": [
-    "",
-    "\n      \n    ",
-    "°C",
-    "°F",
-    "\n      \n    ",
-    "",
-    "",
-    "Try again",
-    "Use my location",
-    "Stockholm",
-    "London",
-    "New York",
-    "Tokyo",
-    "Sydney",
-    "Cape Town",
-    "",
-    "",
-    "Temp",
-    "Rain",
-    "Wind",
-    "Humidity",
-    "",
-    "Metric°C, km/h",
-    "Imperial°F, mph",
-    "System",
-    "Light",
-    "Dark",
-    "Auto",
-    "Off"
+  "started": "2026-12-20T02:15:45.773Z",
+  "checks": [
+    {
+      "name": "F1 F4 F5 F6 F7 F8: fixture forecast and details",
+      "result": "PASS",
+      "evidence": {
+        "current": "Stockholm\n\nSweden\nSun 20 Dec · 03:15\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city",
+        "details": "Weather details\nSunrise & sunset\n08:42 - 14:47\n\nNight - Daylight 6h 5m\n\nWind\nN\nE\nS\nW\n4 km/h\n\nFrom N (358°) - Gusts 9 km/h\n\nUV index\n0\n\nLow - Minimal protection needed\n\nHumidity\n96 %\n\nRelative humidity\n\nPressure\n1002 hPa\n\nSea level pressure\n\nPrecipitation\n0.2 mm\n\nToday - Precipitation chance 36 %",
+        "hourlyCount": 24,
+        "dailyCount": 7,
+        "source": "intercepted Stockholm raw fixture"
+      }
+    },
+    {
+      "name": "F2: empty, short, literal, no results and keyboard selection",
+      "result": "PASS",
+      "evidence": {
+        "queries": [
+          "<script>",
+          "Tokyo"
+        ],
+        "keyboard": "ArrowDown, Enter"
+      }
+    },
+    {
+      "name": "Search delayed cancellation ignores obsolete response",
+      "result": "PASS",
+      "evidence": {
+        "requests": [
+          "Old",
+          "New"
+        ]
+      }
+    },
+    {
+      "name": "Search HTTP 429, retry",
+      "result": "PASS",
+      "evidence": {
+        "requestsBeforeRetry": 1,
+        "requestsAfterRetry": 2,
+        "text": "Search for a city\nSearch failed. Select to try again.\nToo many requests right now. Try again in a moment."
+      }
+    },
+    {
+      "name": "Search HTTP 503, retry",
+      "result": "PASS",
+      "evidence": {
+        "requestsBeforeRetry": 2,
+        "requestsAfterRetry": 4,
+        "text": "Search for a city\nSearch failed. Select to try again.\nThe weather service had a problem. Try again shortly."
+      }
+    },
+    {
+      "name": "F9 favorites and F10 units persist, unit changes do not fetch",
+      "result": "PASS",
+      "evidence": {
+        "requestCountBeforeUnitChange": 3,
+        "requestCountAfterUnitChange": 3,
+        "favorite": "added, reloaded, removed, reloaded"
+      }
+    },
+    {
+      "name": "Settings system, dynamic light/dark, override and persistence",
+      "result": "PASS",
+      "evidence": "System follows dynamic emulation; Dark persists"
+    },
+    {
+      "name": "F11 chart metric, keyboard, mouse and touch pointer",
+      "result": "PASS",
+      "evidence": {
+        "initial": "02:00: 4 °C, feels like 2 °C",
+        "right": "03:00: 4 °C, feels like 2 °C",
+        "end": "01:00: 5 °C, feels like 2 °C",
+        "mouse": "07:00: 4 °C, feels like 1 °C",
+        "touch": "20:00: 4 °C, feels like 1 °C",
+        "touchMethod": "synthetic pointerdown"
+      }
+    },
+    {
+      "name": "Reduced motion follows media and settings",
+      "result": "PASS",
+      "evidence": "Emulated reduce, no-preference, then animations off"
+    },
+    {
+      "name": "F3 geolocation granted, welcome gesture",
+      "result": "PASS",
+      "evidence": {
+        "mock": "granted",
+        "focus": {
+          "tag": "H2",
+          "class": "sc-hero__city",
+          "text": "Tokyo"
+        }
+      }
+    },
+    {
+      "name": "F3 geolocation denied, welcome gesture",
+      "result": "PASS",
+      "evidence": {
+        "mock": "denied",
+        "focus": {
+          "tag": "BUTTON",
+          "class": "sc-button sc-button--primary sc-welcome__locate",
+          "text": "Use my location"
+        }
+      }
+    },
+    {
+      "name": "F3 geolocation unavailable, welcome gesture",
+      "result": "PASS",
+      "evidence": {
+        "mock": "unavailable",
+        "focus": {
+          "tag": "BUTTON",
+          "class": "sc-button sc-button--primary sc-welcome__locate",
+          "text": "Use my location"
+        }
+      }
+    },
+    {
+      "name": "Forecast 429 without cache and successful retry",
+      "result": "PASS",
+      "evidence": {
+        "calls": 2,
+        "recovery": "429 then fixture 200"
+      }
+    },
+    {
+      "name": "Forecast delayed request cancellation preserves latest city",
+      "result": "PASS",
+      "evidence": {
+        "requests": [
+          "59.3293",
+          "51.5085",
+          "35.6895"
+        ]
+      }
+    },
+    {
+      "name": "Forecast HTTP 503 with retained cache, offline stale and retry",
+      "result": "PASS",
+      "evidence": {
+        "offline": "You’re offline. Showing the forecast saved 1 h ago.",
+        "failed": "Could not refresh. Showing the forecast from 1 h ago.\n\nTry again",
+        "calls": 4
+      }
+    }
   ],
-  "units": "imperial",
-  "unitsReload": "imperial",
-  "settings": "Settings\nUNITS\nMetric\n°C, km/h\nImperial\n°F, mph\nTHEME\nSystem\nLight\nDark\nANIMATIONS\nAuto\nOff\n\nAuto follows your device’s reduced-motion setting.\n\nABOUT\n\nWeather data by Open-Meteo.com (CC BY 4.0).\n\nPlace names for your location by Photon, using © OpenStreetMap contributors.\n\nSettings, favorites and your last city stay on this device. SkyCast has no accounts and no tracking.",
-  "dark": "dark",
-  "darkReload": "dark",
-  "search x": "Search for a city\nType at least 2 characters.",
-  "search xyzqwertynonsense": "Search for a city\nNo cities found for “xyzqwertynonsense”.",
-  "search <script>": "Search for a city\nNo cities found for “<script>”.",
-  "search Stockholm": "Search for a city\nStockholm\nStockholm County, Sweden\nStockholm\nMaine, United States\nStockholm\nSouth Dakota, United States\nStockholm\nWisconsin, United States\nStockholm\nNew Jersey, United States\nStockholm\nSaskatchewan, Canada\nStockholm\nKentucky, United States\nStockholm\nTexas, United States"
+  "live": {
+    "responses": [
+      {
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=59.3293&longitude=18.0686&timezone=auto&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Crelative_humidity_2m%2Cpressure_msl%2Cprecipitation%2Cprecipitation_probability%2Cuv_index%2Ccloud_cover%2Cis_day&hourly=temperature_2m%2Capparent_temperature%2Cweather_code%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Crelative_humidity_2m%2Cpressure_msl%2Cprecipitation%2Cprecipitation_probability%2Cuv_index%2Ccloud_cover%2Cis_day&daily=temperature_2m_min%2Ctemperature_2m_max%2Cweather_code%2Csunrise%2Csunset%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cuv_index_max&forecast_days=7",
+        "status": 200
+      },
+      {
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=35.6895&longitude=139.6917&timezone=auto&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Crelative_humidity_2m%2Cpressure_msl%2Cprecipitation%2Cprecipitation_probability%2Cuv_index%2Ccloud_cover%2Cis_day&hourly=temperature_2m%2Capparent_temperature%2Cweather_code%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Crelative_humidity_2m%2Cpressure_msl%2Cprecipitation%2Cprecipitation_probability%2Cuv_index%2Ccloud_cover%2Cis_day&daily=temperature_2m_min%2Ctemperature_2m_max%2Cweather_code%2Csunrise%2Csunset%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cuv_index_max&forecast_days=7",
+        "status": 200
+      }
+    ],
+    "failures": [],
+    "csp": [],
+    "ui": {
+      "current": "Tokyo\n\nJapan\nSun 20 Dec · 11:15\n\n3°\n\nDense drizzle\n\nHigh\n6°\nLow\n1°\nFeels like\n0°\n\nUpdated just now",
+      "details": "Weather details\nSunrise & sunset\n06:46 - 16:30\n\nDaylight 9h 44m\n\nWind\nN\nE\nS\nW\n7 km/h\n\nFrom NNE (18°) - Gusts 26 km/h\n\nUV index\n0.3\n\nLow - Minimal protection needed\n\nHumidity\n92 %\n\nRelative humidity\n\nPressure\n1023 hPa\n\nSea level pressure\n\nPrecipitation\n25 mm\n\nToday - Precipitation chance 100 %",
+      "hourly": "Next 24 hours\nNow\nLight rain\n3°\n100%\n12:00\nDense drizzle\n3°\n100%\n13:00\nLight rain\n2°\n100%\n14:00\nLight rain\n1°\n100%\n15:00\nLight rain\n1°\n100%\n16:00\nLight rain\n1°\n100%\n17:00\nModerate rain\n1°\n100%\n18:00\nLight rain\n1°\n100%\n19:00\nLight rain\n1°\n100%\n20:00\nLight rain\n1°\n100%\n21:00\nModerate drizzle\n1°\n100%\n22:00\nModerate drizzle\n1°\n100%\n23:00\nModerate drizzle\n1°\n100%\n00:00\nModerate drizzle\n1°\n100%\n01:00\nModerate drizzle\n1°\n100%\n02:00\nOvercast\n1°\n100%\n03:00\nOvercast\n1°\n98%\n04:00\nOvercast\n2°\n87%\n05:00\nPartly cloudy\n2°\n73%\n06:00\nPartly cloudy\n2°\n63%\n07:00\nPartly cloudy\n2°\n60%\n08:00\nPartly cloudy\n2°\n61%\n09:00\nPartly cloudy\n3°\n63%\n10:00\nOvercast\n3°\n66%",
+      "daily": "7-day forecast\nToday\n100%\n1°\n6°\nMon\n100%\n1°\n6°\nTue\n2%\n1°\n9°\nWed\n20%\n-1°\n10°\nThu\n40%\n4°\n14°\nFri\n70%\n4°\n6°\nSat\n25%\n-1°\n13°"
+    },
+    "cspMeta": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.open-meteo.com https://geocoding-api.open-meteo.com https://photon.komoot.io; base-uri 'none'; object-src 'none'; form-action 'none'",
+    "raw": {
+      "timezone": "Asia/Tokyo",
+      "utc_offset_seconds": 32400,
+      "current": {
+        "time": 1797732900,
+        "interval": 900,
+        "temperature_2m": 3.1,
+        "apparent_temperature": 0.3,
+        "weather_code": 55,
+        "wind_speed_10m": 6.8,
+        "wind_gusts_10m": 26.3,
+        "wind_direction_10m": 18,
+        "relative_humidity_2m": 92,
+        "pressure_msl": 1022.9,
+        "precipitation": 0.28,
+        "precipitation_probability": 100,
+        "uv_index": 0.3,
+        "cloud_cover": 93,
+        "is_day": 1
+      },
+      "dailyIndex": 0,
+      "daily": {
+        "time": 1797692400,
+        "temperature_2m_min": 0.7,
+        "temperature_2m_max": 6.4,
+        "weather_code": 63,
+        "sunrise": 1797716783,
+        "sunset": 1797751855,
+        "precipitation_sum": 25,
+        "precipitation_probability_max": 100,
+        "uv_index_max": 0.45
+      },
+      "expected": {
+        "temperature": "3°",
+        "feels": "0°",
+        "high": "6°",
+        "low": "1°",
+        "sunrise": "06:46",
+        "sunset": "16:30",
+        "humidity": "92 %",
+        "pressure": "1023 hPa",
+        "wind": "7 km/h",
+        "gusts": "Gusts 26 km/h",
+        "direction": "18°",
+        "uv": "0.3",
+        "precipitation": "25 mm",
+        "probability": "chance 100 %"
+      }
+    },
+    "result": "PASS"
+  },
+  "environment": {
+    "node": "v22.24.0",
+    "browser": "159.0.4402.55",
+    "mode": "Edge headless",
+    "base": "http://127.0.0.1:8765/sky-cast/",
+    "fixture": "tests/fixtures/open-meteo-stockholm.json"
+  },
+  "finished": "2026-12-20T02:16:30.103Z",
+  "counts": {
+    "pass": 15,
+    "fail": 0
+  }
 }
