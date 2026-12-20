@@ -1,0 +1,689 @@
+{
+  "matrix": [
+    {
+      "w": 320,
+      "h": 568,
+      "requestedTheme": "light",
+      "width": 320,
+      "inner": 320,
+      "theme": "light",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:06\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "light-320x568.png"
+    },
+    {
+      "w": 360,
+      "h": 800,
+      "requestedTheme": "light",
+      "width": 360,
+      "inner": 360,
+      "theme": "light",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:06\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "light-360x800.png"
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "requestedTheme": "light",
+      "width": 375,
+      "inner": 375,
+      "theme": "light",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:06\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "light-375x667.png"
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "requestedTheme": "light",
+      "width": 390,
+      "inner": 390,
+      "theme": "light",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:06\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "light-390x844.png"
+    },
+    {
+      "w": 414,
+      "h": 896,
+      "requestedTheme": "light",
+      "width": 414,
+      "inner": 414,
+      "theme": "light",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:06\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "light-414x896.png"
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "requestedTheme": "light",
+      "width": 768,
+      "inner": 768,
+      "theme": "light",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:06\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "light-768x1024.png"
+    },
+    {
+      "w": 820,
+      "h": 1180,
+      "requestedTheme": "light",
+      "width": 820,
+      "inner": 820,
+      "theme": "light",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:06\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "light-820x1180.png"
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "requestedTheme": "light",
+      "width": 1024,
+      "inner": 1024,
+      "theme": "light",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\n\nThe weather service had a problem. Try again shortly.\n\nTry again\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nWeather adapted from Open-Meteo (CC BY 4.0)\nPlaces by GeoNames and © OpenStreetMap contributors via Photon\nThe weather service had a problem. Try again shortly.",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+      ],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "light-1024x768.png"
+    },
+    {
+      "w": 1280,
+      "h": 800,
+      "requestedTheme": "light",
+      "width": 1280,
+      "inner": 1280,
+      "theme": "light",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\n\nThe weather service had a problem. Try again shortly.\n\nTry again\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nWeather adapted from Open-Meteo (CC BY 4.0)\nPlaces by GeoNames and © OpenStreetMap contributors via Photon\nThe weather service had a problem. Try again shortly.",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+      ],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "light-1280x800.png"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "requestedTheme": "light",
+      "width": 1440,
+      "inner": 1440,
+      "theme": "light",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\n\nThe weather service had a problem. Try again shortly.\n\nTry again\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nWeather adapted from Open-Meteo (CC BY 4.0)\nPlaces by GeoNames and © OpenStreetMap contributors via Photon\nThe weather service had a problem. Try again shortly.",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+      ],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "light-1440x900.png"
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "requestedTheme": "light",
+      "width": 1920,
+      "inner": 1920,
+      "theme": "light",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\n7-day forecast\nHourly trends\nTemp\nRain\nWind\nHumidity\nWeather details\nWeather adapted from Open-Meteo (CC BY 4.0)\nPlaces by GeoNames and © OpenStreetMap contributors via Photon",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "light-1920x1080.png"
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "requestedTheme": "light",
+      "width": 844,
+      "inner": 844,
+      "theme": "light",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:07\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "light-844x390.png"
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "requestedTheme": "dark",
+      "width": 320,
+      "inner": 320,
+      "theme": "dark",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:07\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "dark-320x568.png"
+    },
+    {
+      "w": 360,
+      "h": 800,
+      "requestedTheme": "dark",
+      "width": 360,
+      "inner": 360,
+      "theme": "dark",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:07\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "dark-360x800.png"
+    },
+    {
+      "w": 375,
+      "h": 667,
+      "requestedTheme": "dark",
+      "width": 375,
+      "inner": 375,
+      "theme": "dark",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:07\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "dark-375x667.png"
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "requestedTheme": "dark",
+      "width": 390,
+      "inner": 390,
+      "theme": "dark",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:07\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "dark-390x844.png"
+    },
+    {
+      "w": 414,
+      "h": 896,
+      "requestedTheme": "dark",
+      "width": 414,
+      "inner": 414,
+      "theme": "dark",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:07\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "dark-414x896.png"
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "requestedTheme": "dark",
+      "width": 768,
+      "inner": 768,
+      "theme": "dark",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:07\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "dark-768x1024.png"
+    },
+    {
+      "w": 820,
+      "h": 1180,
+      "requestedTheme": "dark",
+      "width": 820,
+      "inner": 820,
+      "theme": "dark",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:07\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "dark-820x1180.png"
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "requestedTheme": "dark",
+      "width": 1024,
+      "inner": 1024,
+      "theme": "dark",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:07\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "dark-1024x768.png"
+    },
+    {
+      "w": 1280,
+      "h": 800,
+      "requestedTheme": "dark",
+      "width": 1280,
+      "inner": 1280,
+      "theme": "dark",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:07\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "dark-1280x800.png"
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "requestedTheme": "dark",
+      "width": 1440,
+      "inner": 1440,
+      "theme": "dark",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:07\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "dark-1440x900.png"
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "requestedTheme": "dark",
+      "width": 1920,
+      "inner": 1920,
+      "theme": "dark",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:07\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "dark-1920x1080.png"
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "requestedTheme": "dark",
+      "width": 844,
+      "inner": 844,
+      "theme": "dark",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:07\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\nFavorites\n\nStar a city to see its weather here.\n\nNext 24 hours\nNow\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0%\n07:00\nOvercast\n4°\n0%\n08:00\nOvercast\n4°\n0%\n09:00\nOvercast\n4°\n0%\n10:00\nOvercast\n4°\n0%\n11:00\nOvercast\n4°\n0%\n12:00\nOvercast\n4°\n0%\n13:00\nOvercast\n5°\n0%\n14:00\nOvercast\n4°\n0%\n15:00\nOvercast\n4°\n0%\n16:00\nOvercast\n5°\n0%\n17:00\nOvercast\n5°\n0%\n18:00\nOvercast\n4°\n0%\n19:00\nOvercast\n4°\n0%\n20:00\nOvercast\n4°\n4%\n21:00\nOvercast\n5°\n10%\n22:00\nOvercast\n5°\n20%\n23:00\nOvercast\n5°\n36%\n00:00\nLight drizzle\n5°\n55%\n01:00\nLight drizzle\n5°\n71%\n02:00\nModerate drizzle\n5°\n82%\n7-day forecast\nToday\n36%\n4°\n5°\nMon\n98%\n3°\n5°\nTue\n7%\n2°\n3°\nWed\n8%\n2°\n3°\nThu\n26%\n2°\n3°\nFri\n20%\n0°\n4°\nSat\n31%\n3°\n7°\nHourly trends\nTemp\nRain\nWind\nHumidity\n03:00: 4 °C, feels like 2 °C\n0\n2\n4\n6\n°C - feels like dashed\n",
+      "small": [
+        {
+          "text": "Photon",
+          "width": 42,
+          "height": 44
+        }
+      ],
+      "errors": [],
+      "hosts": [
+        "127.0.0.1:8765",
+        "api.open-meteo.com"
+      ],
+      "shot": "dark-844x390.png"
+    }
+  ],
+  "browsers": {
+    "firefox": {
+      "title": "SkyCast · Weather forecast",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:07\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\nStockholm\nLondon\nNew York\nTokyo\nSydney\nCape Town\n"
+    },
+    "webkit": {
+      "title": "SkyCast · Weather forecast",
+      "body": "Skip to forecast\nSkyCast\nSearch for a city\n°C\n°F\nStockholm\n\nSweden\nSun 20 Dec · 03:07\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city\n\nChoose a location\n\nWelcome to SkyCast. Start with a city below.\n\nUse my location\n\nWith your permission, Open-Meteo gets your coordinates and Photon gets a rounded location.\n\nPOPULAR CITIES\n\nStockholm\n\nLondon\n\nNew York\n\nTokyo\n\nSydney\n\nCape"
+    }
+  },
+  "axe": [],
+  "requests": [
+    "http://127.0.0.1:8765/sky-cast/?scene=clear-day",
+    "http://127.0.0.1:8765/sky-cast/js/theme-init.js",
+    "http://127.0.0.1:8765/sky-cast/css/tokens.css",
+    "http://127.0.0.1:8765/sky-cast/css/base.css",
+    "http://127.0.0.1:8765/sky-cast/css/layout.css",
+    "http://127.0.0.1:8765/sky-cast/css/components.css",
+    "http://127.0.0.1:8765/sky-cast/css/features.css",
+    "http://127.0.0.1:8765/sky-cast/css/charts.css",
+    "http://127.0.0.1:8765/sky-cast/css/widgets.css",
+    "http://127.0.0.1:8765/sky-cast/css/atmosphere.css",
+    "http://127.0.0.1:8765/sky-cast/js/main.js",
+    "http://127.0.0.1:8765/sky-cast/assets/icons/sprite.svg",
+    "http://127.0.0.1:8765/sky-cast/assets/favicon.svg",
+    "http://127.0.0.1:8765/sky-cast/js/core/scene-model.js",
+    "http://127.0.0.1:8765/sky-cast/js/core/storage.js",
+    "http://127.0.0.1:8765/sky-cast/js/core/store.js",
+    "http://127.0.0.1:8765/sky-cast/js/scenes/presets.js",
+    "http://127.0.0.1:8765/sky-cast/js/scenes/scene-manager.js",
+    "http://127.0.0.1:8765/sky-cast/js/ui/controller.js",
+    "http://127.0.0.1:8765/sky-cast/js/ui/current.js",
+    "http://127.0.0.1:8765/sky-cast/js/ui/daily.js",
+    "http://127.0.0.1:8765/sky-cast/js/ui/details.js",
+    "http://127.0.0.1:8765/sky-cast/js/ui/favorites.js",
+    "http://127.0.0.1:8765/sky-cast/js/ui/feedback.js",
+    "http://127.0.0.1:8765/sky-cast/js/ui/hourly.js",
+    "http://127.0.0.1:8765/sky-cast/js/ui/search.js",
+    "http://127.0.0.1:8765/sky-cast/js/ui/settings.js",
+    "http://127.0.0.1:8765/sky-cast/js/ui/strings.js",
+    "http://127.0.0.1:8765/sky-cast/js/ui/welcome.js",
+    "http://127.0.0.1:8765/sky-cast/js/core/units.js",
+    "http://127.0.0.1:8765/sky-cast/js/core/wmo.js",
+    "http://127.0.0.1:8765/sky-cast/js/scenes/sky-palettes.js",
+    "http://127.0.0.1:8765/sky-cast/js/api/weather.js",
+    "http://127.0.0.1:8765/sky-cast/js/api/geolocation.js",
+    "http://127.0.0.1:8765/sky-cast/js/api/reverse-geocode.js",
+    "http://127.0.0.1:8765/sky-cast/js/core/format.js",
+    "http://127.0.0.1:8765/sky-cast/js/ui/dom.js",
+    "http://127.0.0.1:8765/sky-cast/js/scenes/layers/landscape.js",
+    "http://127.0.0.1:8765/sky-cast/js/scenes/layers/stars.js",
+    "http://127.0.0.1:8765/sky-cast/js/scenes/layers/sun.js",
+    "http://127.0.0.1:8765/sky-cast/js/scenes/layers/clouds.js",
+    "http://127.0.0.1:8765/sky-cast/js/scenes/layers/fog.js",
+    "http://127.0.0.1:8765/sky-cast/js/scenes/layers/rain.js",
+    "http://127.0.0.1:8765/sky-cast/js/scenes/layers/snow.js",
+    "http://127.0.0.1:8765/sky-cast/js/scenes/layers/lightning.js",
+    "http://127.0.0.1:8765/sky-cast/js/widgets/humidity-ring.js",
+    "http://127.0.0.1:8765/sky-cast/js/widgets/precip-card.js",
+    "http://127.0.0.1:8765/sky-cast/js/widgets/pressure-gauge.js",
+    "http://127.0.0.1:8765/sky-cast/js/widgets/sun-arc.js",
+    "http://127.0.0.1:8765/sky-cast/js/widgets/uv-gauge.js",
+    "http://127.0.0.1:8765/sky-cast/js/widgets/wind-compass.js",
+    "http://127.0.0.1:8765/sky-cast/js/charts/daily-range-chart.js",
+    "http://127.0.0.1:8765/sky-cast/js/api/geocoding.js",
+    "http://127.0.0.1:8765/sky-cast/js/charts/hourly-chart.js",
+    "http://127.0.0.1:8765/sky-cast/js/api/http.js",
+    "http://127.0.0.1:8765/sky-cast/js/charts/chart-core.js",
+    "http://127.0.0.1:8765/sky-cast/js/widgets/widget-core.js",
+    "http://127.0.0.1:8765/sky-cast/assets/icons/sprite.svg",
+    "https://api.open-meteo.com/v1/forecast?latitude=59.3293&longitude=18.0686&timezone=auto&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Crelative_humidity_2m%2Cpressure_msl%2Cprecipitation%2Cprecipitation_probability%2Cuv_index%2Ccloud_cover%2Cis_day&hourly=temperature_2m%2Capparent_temperature%2Cweather_code%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Crelative_humidity_2m%2Cpressure_msl%2Cprecipitation%2Cprecipitation_probability%2Cuv_index%2Ccloud_cover%2Cis_day&daily=temperature_2m_min%2Ctemperature_2m_max%2Cweather_code%2Csunrise%2Csunset%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cuv_index_max&forecast_days=7",
+    "http://127.0.0.1:8765/sky-cast/assets/favicon.svg",
+    "http://127.0.0.1:8765/sky-cast/assets/icons/sprite.svg"
+  ],
+  "keyboard": [
+    {
+      "tag": "A",
+      "text": "Skip to forecast"
+    },
+    {
+      "tag": "INPUT",
+      "text": ""
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Use my location"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "°C"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "°F"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Settings"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Favorite"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Refresh forecast"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Use my location"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Stockholm"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "London"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "New York"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Tokyo"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Sydney"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Cape Town"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Later hours"
+    },
+    {
+      "tag": "DIV",
+      "text": "Now\nOvercast\n4°\n2%\n04:00\nOvercast\n4°\n0%\n05:00\nOvercast\n4°\n0%\n06:00\nOvercast\n4°\n0"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Temp"
+    }
+  ]
+}
