@@ -2,11 +2,11 @@
 
 ## Scope and method
 
-Re-run against the working tree based on `b7583ce4a56a6c6ca2a45194aab6cf6601a7933a`; product files were concurrently modified by other work, so the results do not identify a frozen product revision. Existing historical June/December evidence remains in commit `b7583ce`; this document does not replace `docs/TEST_REPORT.md`.
+Final rerun at QA baseline `36045a1`, with product files matching `e59d025`. Previous QA evidence is preserved in Git history at `36045a1` and `b7583ce`. See the consolidated report for remaining limits.
 
 Node v22.24.0, Playwright Core, Microsoft Edge Chromium headless, and headless Playwright Firefox/WebKit on Windows. The existing server at `http://127.0.0.1:8765/sky-cast/` was used. `tests/fixtures/open-meteo-stockholm.json` was fulfilled for the forecast URL via routing, and Date was frozen at the fixture's current time. Other external requests were blocked and recorded; this is not a live-service reliability test. The browser CSP was not bypassed. Axe was installed with `addInitScript` in a separate context.
 
-Each capture asserts 24 `.sc-hourly__time` elements and seven `.sc-ranges__row` elements, no hourly loading rows and no visible banner; it waits 1.2 seconds after data readiness (the scene transition is 750 ms) and two animation frames. Captures are actual full-page renderings with `clear-day` for light and `rain-night` for dark. The text clipping heuristic checks text rectangles against hidden/clip ancestors, excluding screen-reader-only content, scenery, and the deliberately scrolling hourly strip. The raw overflow observations also include visible overflow, SVG elements and intentionally hidden screen-reader text; those entries are not automatically defects. This is not a substitute for a complete visual review.
+Each capture asserts 24 `.sc-hourly__time` elements and seven `.sc-ranges__row` elements, no hourly loading rows and no visible banner; it waits for the landscape to be attached, then 1.2 seconds after data readiness (the scene transition is 750 ms) and two animation frames. Captures are actual full-page renderings with `clear-day` for light and `rain-night` for dark. The text clipping heuristic checks text rectangles against hidden/clip ancestors, excluding screen-reader-only content, scenery, and the deliberately scrolling hourly strip. The raw overflow observations also include visible overflow, SVG elements and intentionally hidden screen-reader text; those entries are not automatically defects. This is not a substitute for a complete visual review.
 
 ## Before / after
 

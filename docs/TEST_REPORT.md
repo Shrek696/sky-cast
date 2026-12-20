@@ -1,38 +1,37 @@
-﻿# QA report — commit 892a8465913f64fe43fbee50ed34173c26a97ce3
+﻿# QA consolidation: product e59d025, QA baseline 36045a1
 
-## Environment and method
-Windows, Node v22.24.0, Playwright Core from ignored .tools, Microsoft Edge Chromium headless; Playwright Firefox and WebKit headless smoke. Server http://127.0.0.1:8765/sky-cast/ was already running and was left running. Host Open-Meteo request returned HTTP 200. Tests used live services; no mocked functional runs were performed. Network and asynchronous API behavior can vary. Screenshots are actual full-page captures, not visual approval. Browser results: [JSON](qa/browser-results.json); functional results: [JSON](qa/functional-results.json); unit output: [TAP](qa/unit-results.txt). Scripts: [matrix](../tests/e2e/qa-matrix.cjs), [functional](../tests/e2e/qa-functional.cjs).
+Windows, Node v22.24.0, installed Playwright Core and axe-core in ignored .tools; Edge 159 headless, Firefox and WebKit headless smoke. Existing local server http://127.0.0.1:8765/sky-cast/ was used. Live Stockholm and Tokyo Open-Meteo responses were HTTP 200 in the final functional run. Product paths index.html, css, js and assets matched e59d025 (`git diff --stat e59d025 -- index.html css js assets` produced no output). No visible browser or product edits. Earlier evidence remains in Git at 36045a1; the initial report described 50 unit passes, incomplete feature coverage, a 42px Photon target and unexplained live 503s.
 
-## Results
+| Item | Result and evidence |
+| --- | --- |
+| Unit | PASS: 54 passed, 0 failed, 0 skipped; [actual TAP](qa/unit-results.txt). |
+| F1 current | PASS limited: fixture condition and values, live Tokyo temperature, feels-like, highs and lows checked against response. |
+| F2 search | PASS limited: mocked empty, short, literal/no results, keyboard selection, cancellation, 429/503 and retry. A separate nonsense query was not rerun. |
+| F3 location | PASS simulated granted, denied and unavailable after gesture; no pre-gesture request. Real browser permission UI not tested. |
+| F4/F5 forecasts | PASS limited: 24 hourly and seven daily entries with fixture; not every value compared. |
+| F6/F7 details | PASS limited: fixture widgets and live Tokyo wind, gusts, direction, humidity, pressure, UV and daily precipitation compared with raw fields. |
+| F8 sunrise/sunset | PASS limited: live Tokyo raw timestamps formatted for Asia/Tokyo match displayed values; current local clock also checked. |
+| F9 favorites | PASS simulated add/remove and reload persistence. |
+| F10 units | PASS limited: fixture temperature conversion and persistence, no request in observed interval; remaining conversions not individually compared. |
+| F11 charts | PASS limited: four selectors, arrow and End, mouse and synthetic touch pointer. |
+| Failures and cache | PASS simulated stale offline cache, failed revalidation, retries and cancellation. Slow mocked requests cover ordering, not real network conditions. |
+| Themes / motion | PASS limited: system light/dark changes, explicit override persistence and reduced-motion state. Not every animation or flash measured. |
+| Responsive | PASS automated scope: 24 captures, 12 sizes and both themes, all fit viewport, no measured sub-44px targets or heuristic clipping hits. Earlier Photon target was 42×44; now 44×44. Visual review and excluded scrolling content remain unverified. [Matrix and screenshots](qa/MATRIX.md), [raw JSON](qa/browser-results.json). |
+| Browser and network | PASS limited: matrix fixture runs report no console/page errors, failed requests/responses or CSP events; Firefox and WebKit initial-page smokes also clean. Live comparison observes localhost and Open-Meteo only, not every flow; earlier unexplained 503s remain unattributed. |
+| Accessibility | PARTIAL: axe initial light 390×844 found zero violations but 65 color-contrast nodes incomplete. 35 Tab presses recorded; 34 element stops had focus-visible and a 3px outline; one body/browser stop did not. Search and chart keyboard actions passed; full walkthrough and screen-reader testing remain open. [JSON](qa/browser-results.json). |
+| Contrast | PARTIAL, lead evidence: [A0 sampling](agents/contrast.md) reports 10,350 text runs passed on 892a846 across settled scenes and themes, excluding SVG axis text and many states. It is not A7 independent measurement or complete current-product proof. |
+| Security and static HTML/CSS | PARTIAL: [independent audit](qa/STATIC_AUDIT.md) identifies matching CSP, landmark/focus/motion provisions, safe footer link attributes and no matches for searched unsafe sinks; automated string search and observed network flows are not exhaustive. |
+| Performance | PARTIAL: lead's [Lighthouse 13.9.1](agents/performance.json) isolated gzip localhost mobile runs 10 and 11 on e59d025 scored 96, 61 requests each; only CSS and theme-init appear in the blocking list. Lead reports 363095 uncompressed bytes for JS/CSS/assets. Not rerun by A7. Headless animated rain frame sample: 180 intervals, mean 16.51 ms, median 7 ms, p95 13.9 ms, max 1381.8 ms, during concurrent QA; [raw sample](qa/frame-times.json). Neither result represents physical devices. |
+| Other gates | NOT VERIFIED: full AA, complete visual clipping review, G6 current reviewer sign-off, G10 README review and G11 compliance are owned elsewhere. Do not infer release sign-off. |
 
-| Check | Result | Evidence / qualification |
-|---|---|---|
-| Unit suite | PASS | [TAP](qa/unit-results.txt): 50 passed, 0 failed. |
-| Initial live forecast | PASS | [functional JSON](qa/functional-results.json) records Stockholm example, readings and 24 hours. Does not compare raw API. |
-| Search | PARTIAL | Live Stockholm returns results, nonsense and literal `<script>` return no results; one-character query prompts for two characters. [JSON](qa/functional-results.json). Empty, selection, 429 and failure not tested. |
-| Units and theme persistence | PASS (limited) | °F and dark selected and retained across reload; [JSON](qa/functional-results.json). Light/dark system emulation resolves on fresh contexts in [matrix JSON](qa/browser-results.json); dynamic system change not tested. |
-| Responsive | PARTIAL / FAIL target check | 24 captures; scrollWidth equals innerWidth for all 12 sizes in both themes. Photon footer link measured 42 × 44 CSS px at 320px and appears as the single sub-44 target in every run; spacing exception not assessed. Clipped text was not systematically assessed. [results](qa/browser-results.json), [screenshots](qa/). |
-| Accessibility | PARTIAL | axe returned zero violations in 390×844 light initial state; CSP bypass was enabled only for this instrumented context to inject axe. First 18 Tab targets logged, but no end-to-end keyboard assertions, focus visibility review or complete contrast measurements. [JSON](qa/browser-results.json). |
-| Browser smoke | PARTIAL | Firefox and WebKit initial page title and body captured, not complete functional or console testing. [JSON](qa/browser-results.json). |
-| Console/network | FAIL clean-console gate | Chromium live 1024, 1280 and 1440 light runs recorded two 503 resource errors each; other matrix entries recorded no console or page errors. Source of 503 was not captured, so attribution is unknown. Initial-page observed hosts were localhost and api.open-meteo.com only; other flows not inventoried. [JSON](qa/browser-results.json). No explicit securitypolicyviolation listener was installed. |
-| Static security review | PARTIAL | index CSP matches architecture text, external footer links use noopener noreferrer. `rg -n 'innerHTML\|outerHTML\|insertAdjacentHTML\|eval\(\|document\.write\|https?://' index.html js css` found no matching unsafe sinks, but this is not a complete security audit. CSS tokens use translucent surfaces: background-dependent contrast is unverified. |
-| Asset size | PASS (limited) | PowerShell recursive measure for js, css and assets: 357,837 bytes uncompressed, below 400 KB. HTML excluded; no transfer-size measurement. |
-| F1–F11 and remaining quality gates | NOT VERIFIED | Feature definitions were not found in repository docs. Geolocation granted/denied/unavailable, favorites, offline, stale cache, slow network, API error simulations, Tokyo/raw data comparison, reduced motion, complete contrast, Lighthouse and frame timing were not run. Reviewer verdict, README and compliance audit belong to other owners. |
+[Functional results](qa/functional-results.json) contain individual assertions and raw live fields; [functional scope](qa/FUNCTIONAL.md) explains mocks and coverage. First final functional attempt had 14 passes and one failure: a reload assertion read the initial metric attribute before asynchronous restoration. The corrected test waits for restoration; the rerun recorded 15 passes and zero failures, live comparison pass. Matrix now waits for asynchronous landscape attachment before capture. The first run used the prior timing; final results and PNGs were regenerated after the correction.
 
-## Screenshot matrix
-All sizes: 320×568, 360×800, 375×667, 390×844, 414×896, 768×1024, 820×1180, 1024×768, 1280×800, 1440×900, 1920×1080, 844×390. Files named `light-WxH.png` and `dark-WxH.png` in [qa](qa/). Light uses clear-day, dark uses rain-night. The 390×844 light capture used CSP bypass for axe instrumentation; other captures used normal CSP. All use live network and capture after 1.8 seconds; some may show loading or error states.
+## Commands and development tools
 
-## Change requests and risks
+PowerShell, Git, ripgrep, Node, Playwright Core, Edge, Firefox, WebKit and axe-core were used. `$env:PLAYWRIGHT_BROWSERS_PATH="$PWD\.tools\browsers"; $env:TEMP="$PWD\.tools"; $env:TMP=$env:TEMP` set the requested environment. ` .\.tools\node\node.exe --test tests/unit` output was saved as UTF-8 to qa/unit-results.txt. ` .\.tools\node\node.exe tests/e2e/qa-functional.cjs` produced 15 PASS, 0 FAIL and live PASS. ` .\.tools\node\node.exe tests/e2e/qa-matrix.cjs` produced 24 screenshots, axe, keyboard and two browser smokes. ` .\.tools\node\node.exe tests/qa/frame-times.cjs` recorded 180 animation-frame intervals. Static search commands are in the audit. No Lighthouse rerun or dependency installation.
 
-1. A2, footer styling: at 320×568, Photon link bounding box is 42×44 CSS px; architecture calls for 44 px minimum targets. Reproduce using `qa-matrix.cjs`, inspect spacing and enlarge target if needed.
-2. A1/A5, live request resilience: investigate intermittent 503 errors in three matrix runs, identify failing request and confirm appropriate error/retained-cache experience. No claim is made that the app caused the service errors.
-3. QA follow-up: complete the missing scenarios and full accessibility and performance gates before release. The current report does not establish sign-off.
+## Change requests and limitations
 
-## Commands
-
-- `.\.tools\node\node.exe --test tests/unit` — 50 pass, 0 fail.
-- `$env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.tools\browsers"; .\.tools\node\node.exe tests/e2e/qa-matrix.cjs` — completed 24 captures, axe and two browser smokes. Earlier run stopped at axe injection due to CSP and was rerun with bypass only for that context.
-- `.\.tools\node\node.exe tests/e2e/qa-functional.cjs` — completed live initial/search/settings observations.
-- `Get-ChildItem js,css,assets -Recurse -File | Measure-Object -Property Length -Sum` — 357837 bytes.
-
-No product files were changed. Evidence is a single run, not a before/after comparison. Screen-reader use and real devices were not tested.
+- Accessibility owners: complete contrast verification for axe's 65 incomplete nodes, SVG chart labels, popups and dynamic/animated states; conduct full keyboard and screen-reader checks. Reproduce with qa-matrix.cjs and inspect axe incomplete results. Expected: verified AA; actual: automated tool cannot decide.
+- QA / product owners: manually inspect all viewport screenshots and scrolling text and test physical devices, real permissions and offline behavior. Expected: no clipping and usable controls; actual: heuristic and simulated evidence only.
+- Lead / reviewer: verify current review verdict, README and compliance gates; this QA report cannot sign them off. Investigate historical 503s if they recur; their failing URLs were not retained, and final runs do not establish their cause.

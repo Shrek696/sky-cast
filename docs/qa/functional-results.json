@@ -1,11 +1,11 @@
 {
-  "started": "2026-12-20T02:15:45.773Z",
+  "started": "2026-12-20T02:27:02.759Z",
   "checks": [
     {
       "name": "F1 F4 F5 F6 F7 F8: fixture forecast and details",
       "result": "PASS",
       "evidence": {
-        "current": "Stockholm\n\nSweden\nSun 20 Dec · 03:15\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city",
+        "current": "Stockholm\n\nSweden\nSun 20 Dec · 03:27\n\n4°\n\nOvercast\n\nHigh\n5°\nLow\n4°\nFeels like\n2°\n\nUpdated just now\nExample city",
         "details": "Weather details\nSunrise & sunset\n08:42 - 14:47\n\nNight - Daylight 6h 5m\n\nWind\nN\nE\nS\nW\n4 km/h\n\nFrom N (358°) - Gusts 9 km/h\n\nUV index\n0\n\nLow - Minimal protection needed\n\nHumidity\n96 %\n\nRelative humidity\n\nPressure\n1002 hPa\n\nSea level pressure\n\nPrecipitation\n0.2 mm\n\nToday - Precipitation chance 36 %",
         "hourlyCount": 24,
         "dailyCount": 7,
@@ -161,7 +161,7 @@
     "failures": [],
     "csp": [],
     "ui": {
-      "current": "Tokyo\n\nJapan\nSun 20 Dec · 11:15\n\n3°\n\nDense drizzle\n\nHigh\n6°\nLow\n1°\nFeels like\n0°\n\nUpdated just now",
+      "current": "Tokyo\n\nJapan\nSun 20 Dec · 11:27\n\n3°\n\nDense drizzle\n\nHigh\n6°\nLow\n1°\nFeels like\n0°\n\nUpdated just now",
       "details": "Weather details\nSunrise & sunset\n06:46 - 16:30\n\nDaylight 9h 44m\n\nWind\nN\nE\nS\nW\n7 km/h\n\nFrom NNE (18°) - Gusts 26 km/h\n\nUV index\n0.3\n\nLow - Minimal protection needed\n\nHumidity\n92 %\n\nRelative humidity\n\nPressure\n1023 hPa\n\nSea level pressure\n\nPrecipitation\n25 mm\n\nToday - Precipitation chance 100 %",
       "hourly": "Next 24 hours\nNow\nLight rain\n3°\n100%\n12:00\nDense drizzle\n3°\n100%\n13:00\nLight rain\n2°\n100%\n14:00\nLight rain\n1°\n100%\n15:00\nLight rain\n1°\n100%\n16:00\nLight rain\n1°\n100%\n17:00\nModerate rain\n1°\n100%\n18:00\nLight rain\n1°\n100%\n19:00\nLight rain\n1°\n100%\n20:00\nLight rain\n1°\n100%\n21:00\nModerate drizzle\n1°\n100%\n22:00\nModerate drizzle\n1°\n100%\n23:00\nModerate drizzle\n1°\n100%\n00:00\nModerate drizzle\n1°\n100%\n01:00\nModerate drizzle\n1°\n100%\n02:00\nOvercast\n1°\n100%\n03:00\nOvercast\n1°\n98%\n04:00\nOvercast\n2°\n87%\n05:00\nPartly cloudy\n2°\n73%\n06:00\nPartly cloudy\n2°\n63%\n07:00\nPartly cloudy\n2°\n60%\n08:00\nPartly cloudy\n2°\n61%\n09:00\nPartly cloudy\n3°\n63%\n10:00\nOvercast\n3°\n66%",
       "daily": "7-day forecast\nToday\n100%\n1°\n6°\nMon\n100%\n1°\n6°\nTue\n2%\n1°\n9°\nWed\n20%\n-1°\n10°\nThu\n40%\n4°\n14°\nFri\n70%\n4°\n6°\nSat\n25%\n-1°\n13°"
@@ -225,7 +225,7 @@
     "base": "http://127.0.0.1:8765/sky-cast/",
     "fixture": "tests/fixtures/open-meteo-stockholm.json"
   },
-  "finished": "2026-12-20T02:16:30.103Z",
+  "finished": "2026-12-20T02:27:37.755Z",
   "counts": {
     "pass": 15,
     "fail": 0

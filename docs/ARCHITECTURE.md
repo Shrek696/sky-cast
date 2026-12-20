@@ -114,3 +114,7 @@ Run .tools/node/node.exe --test tests/unit from project root. Add no dependencie
 6. Checks actually run: command → result (pass/fail counts, output excerpt)
 7. Not done / not verified (and why)
 8. Known issues and risks
+
+## Integrated startup
+
+The classic theme script sets the initial preference before paint. The main module starts the controller and imports the UI factories from the private js/ui/dashboard.js module while the data request is in flight. The first render reads the latest store snapshot, including synchronous cache hits. The first forecast or a scene override starts the optional illustration import. The settled scene uses the latest state at import completion. Without artwork the forecast remains usable on a static sky. The private js/ui/solar.js helper projects observation data to the current city clock for solar displays.

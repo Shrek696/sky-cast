@@ -80,3 +80,14 @@ At 1280 × 1900, the entire 1727px dashboard fit the viewport. For each visible 
 | dark | bright | sleet-day | 143 | 6.176 | 0 |
 | dark | dim | sleet-dusk | 143 | 7.301 | 0 |
 | dark |  | settings | 27 | 8.015 | 0 |
+
+## Repeat on e59d025
+
+[All 436 samples](contrast-final.csv) use the same headless Edge procedure after waiting for the asynchronously loaded scene. The fixture supplied forecast readings while the city clock continued to advance. Tests ran through the loopback server and loaded no remote artwork.
+
+| Headless measurement | Command | Samples | Runs | Minimum ratio | Below AA |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1280 × 1900 | `.tools/node/node.exe .tools/contrast-final.cjs` | 74 | 10350 | 5.410 | 0 |
+| 390 × 844 | `.tools/node/node.exe .tools/contrast-final.cjs --mobile` | 362 | 10134 | 5.406 | 0 |
+
+Each measurement included light and dark themes, all 36 scene presets and one dialog per theme. The phone measurement repeated the page at vertical offsets 0, 744, 1488, 2232 and 2612 CSS pixels. Overlapping views can count the same label more than once. The lowest mobile sample occurred in the light theme at 1488px, a compass label over the clear night scene. This separate check covers text on translucent surfaces that an automated scanner could not classify. It does not certify screen-reader output or every transient state.

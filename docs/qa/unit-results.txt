@@ -2,309 +2,333 @@
 # Subtest: JSON transport retries network and server failures, then validates data
 ok 1 - JSON transport retries network and server failures, then validates data
   ---
-  duration_ms: 784.0788
+  duration_ms: 801.2916
   type: 'test'
   ...
 # Subtest: 429 preserves Retry-After and 4xx responses never retry
 ok 2 - 429 preserves Retry-After and 4xx responses never retry
   ---
-  duration_ms: 1.8388
+  duration_ms: 1.9887
   type: 'test'
   ...
 # Subtest: invalid JSON and failed shape validation do not retry
 ok 3 - invalid JSON and failed shape validation do not retry
   ---
-  duration_ms: 1.1144
+  duration_ms: 1.2514
   type: 'test'
   ...
 # Subtest: timeout includes body consumption and does not retry
 ok 4 - timeout includes body consumption and does not retry
   ---
-  duration_ms: 14.3053
+  duration_ms: 13.4816
   type: 'test'
   ...
 # Subtest: abort skips initial fetch and cancels retry backoff
 ok 5 - abort skips initial fetch and cancels retry backoff
   ---
-  duration_ms: 1.049
+  duration_ms: 3.8495
   type: 'test'
   ...
 # Subtest: normalizes the captured Stockholm response to metric values and forecast-local windows
 ok 6 - normalizes the captured Stockholm response to metric values and forecast-local windows
   ---
-  duration_ms: 23.8344
+  duration_ms: 25.5635
   type: 'test'
   ...
 # Subtest: repeat DST hour is sliced by instant and daily labels keep their aggregation dates
 ok 7 - repeat DST hour is sliced by instant and daily labels keep their aggregation dates
   ---
-  duration_ms: 1.1335
+  duration_ms: 3.983
+  type: 'test'
+  ...
+# Subtest: spring DST preserves hourly instants when local labels skip by half an hour
+ok 8 - spring DST preserves hourly instants when local labels skip by half an hour
+  ---
+  duration_ms: 1.6086
   type: 'test'
   ...
 # Subtest: both polar no-event patterns become null, with daylight status preserved
-ok 8 - both polar no-event patterns become null, with daylight status preserved
+ok 9 - both polar no-event patterns become null, with daylight status preserved
   ---
-  duration_ms: 3.9578
+  duration_ms: 3.3508
   type: 'test'
   ...
-# Subtest: rejects malformed or misaligned forecast series
-ok 9 - rejects malformed or misaligned forecast series
+# Subtest: rejects incomplete or misaligned forecast coverage with complete measurement arrays
+ok 10 - rejects incomplete or misaligned forecast coverage with complete measurement arrays
   ---
-  duration_ms: 1.2514
+  duration_ms: 8.6543
+  type: 'test'
+  ...
+# Subtest: rejects absent essential measurements and malformed measurement arrays
+ok 11 - rejects absent essential measurements and malformed measurement arrays
+  ---
+  duration_ms: 9.4505
   type: 'test'
   ...
 # Subtest: favorites use a single ordered multi-coordinate request and accept the single-city shape
-ok 10 - favorites use a single ordered multi-coordinate request and accept the single-city shape
+ok 12 - favorites use a single ordered multi-coordinate request and accept the single-city shape
   ---
-  duration_ms: 2.2828
+  duration_ms: 1.4422
   type: 'test'
   ...
 # Subtest: search skips short queries, encodes special characters, and normalizes results
-ok 11 - search skips short queries, encodes special characters, and normalizes results
+ok 13 - search skips short queries, encodes special characters, and normalizes results
   ---
-  duration_ms: 1.0762
+  duration_ms: 1.3783
   type: 'test'
   ...
 # Subtest: geolocation resolves device coordinates and translates platform error codes
-ok 12 - geolocation resolves device coordinates and translates platform error codes
+ok 14 - geolocation resolves device coordinates and translates platform error codes
   ---
-  duration_ms: 1.2846
+  duration_ms: 2.2277
   type: 'test'
   ...
 # Subtest: geolocation distinguishes insecure and unsupported contexts
-ok 13 - geolocation distinguishes insecure and unsupported contexts
+ok 15 - geolocation distinguishes insecure and unsupported contexts
   ---
-  duration_ms: 0.4924
+  duration_ms: 0.7754
   type: 'test'
   ...
 # Subtest: reverse lookup requests an approximate city and falls back on missing data or failure
-ok 14 - reverse lookup requests an approximate city and falls back on missing data or failure
+ok 16 - reverse lookup requests an approximate city and falls back on missing data or failure
   ---
-  duration_ms: 1.355
+  duration_ms: 1.7223
   type: 'test'
   ...
 # Subtest: scales and tick marks handle ordinary and flat domains
-ok 15 - scales and tick marks handle ordinary and flat domains
+ok 17 - scales and tick marks handle ordinary and flat domains
   ---
-  duration_ms: 0.2447
+  duration_ms: 0.3164
   type: 'test'
   ...
 # Subtest: curve avoids overshoot at a peak
-ok 16 - curve avoids overshoot at a peak
+ok 18 - curve avoids overshoot at a peak
   ---
-  duration_ms: 0.2032
+  duration_ms: 0.6302
   type: 'test'
   ...
 # Subtest: conversions and missing values retain meaning
-ok 17 - conversions and missing values retain meaning
+ok 19 - conversions and missing values retain meaning
   ---
-  duration_ms: 0.1743
+  duration_ms: 0.2523
   type: 'test'
   ...
 # Subtest: ticks and conversions handle invalid values and imperial units
-ok 18 - ticks and conversions handle invalid values and imperial units
+ok 20 - ticks and conversions handle invalid values and imperial units
   ---
-  duration_ms: 0.1183
+  duration_ms: 0.1819
   type: 'test'
   ...
 # Subtest: spring transition uses consecutive elapsed hours without a gap
-ok 19 - spring transition uses consecutive elapsed hours without a gap
+ok 21 - spring transition uses consecutive elapsed hours without a gap
   ---
-  duration_ms: 4.4928
+  duration_ms: 9.902
   type: 'test'
   ...
 # Subtest: fall transition keeps repeated hours distinct and identifies each readout
-ok 20 - fall transition keeps repeated hours distinct and identifies each readout
+ok 22 - fall transition keeps repeated hours distinct and identifies each readout
   ---
-  duration_ms: 1.9028
+  duration_ms: 2.9358
   type: 'test'
   ...
 # Subtest: daily rows expose meaningful accessible list items
-ok 21 - daily rows expose meaningful accessible list items
+ok 23 - daily rows expose meaningful accessible list items
   ---
-  duration_ms: 0.8189
+  duration_ms: 1.8781
   type: 'test'
   ...
 # Subtest: conversions preserve metric data, handle missing values, and round-trip from imperial
-ok 22 - conversions preserve metric data, handle missing values, and round-trip from imperial
+ok 24 - conversions preserve metric data, handle missing values, and round-trip from imperial
   ---
-  duration_ms: 0.2192
+  duration_ms: 0.2223
   type: 'test'
   ...
 # Subtest: rounding treats decimal ties consistently and removes negative zero
-ok 23 - rounding treats decimal ties consistently and removes negative zero
+ok 25 - rounding treats decimal ties consistently and removes negative zero
   ---
-  duration_ms: 0.1779
+  duration_ms: 0.1927
   type: 'test'
   ...
 # Subtest: local time jumps forward and repeats the fall hour in the location timezone
-ok 24 - local time jumps forward and repeats the fall hour in the location timezone
+ok 26 - local time jumps forward and repeats the fall hour in the location timezone
   ---
-  duration_ms: 0.2763
+  duration_ms: 0.1604
   type: 'test'
   ...
 # Subtest: uses fractional offsets across midnight with or without a supported IANA zone
-ok 25 - uses fractional offsets across midnight with or without a supported IANA zone
+ok 27 - uses fractional offsets across midnight with or without a supported IANA zone
   ---
-  duration_ms: 0.9887
+  duration_ms: 0.5171
   type: 'test'
   ...
 # Subtest: formatting preserves wall time, validates dates, and respects locale conventions
-ok 26 - formatting preserves wall time, validates dates, and respects locale conventions
+ok 28 - formatting preserves wall time, validates dates, and respects locale conventions
   ---
-  duration_ms: 2.6189
+  duration_ms: 1.9554
   type: 'test'
   ...
 # Subtest: compass and UV labels cover wrapped bearings and threshold boundaries
-ok 27 - compass and UV labels cover wrapped bearings and threshold boundaries
+ok 29 - compass and UV labels cover wrapped bearings and threshold boundaries
   ---
-  duration_ms: 0.2666
+  duration_ms: 0.2409
   type: 'test'
   ...
 # Subtest: maps every documented WMO code and provides day and night icons
-ok 28 - maps every documented WMO code and provides day and night icons
-  ---
-  duration_ms: 0.359
-  type: 'test'
-  ...
-# Subtest: scene phases follow location-local sunrise and sunset, including missing events and polar conditions
-ok 29 - scene phases follow location-local sunrise and sunset, including missing events and polar conditions
-  ---
-  duration_ms: 0.7666
-  type: 'test'
-  ...
-# Subtest: store shallow-merges state and supplies both snapshots through unsubscribe
-ok 30 - store shallow-merges state and supplies both snapshots through unsubscribe
-  ---
-  duration_ms: 0.332
-  type: 'test'
-  ...
-# Subtest: preferences recover from corrupt or unknown versions and sanitize, deduplicate, and cap lists
-ok 31 - preferences recover from corrupt or unknown versions and sanitize, deduplicate, and cap lists
-  ---
-  duration_ms: 1.6691
-  type: 'test'
-  ...
-# Subtest: forecast cache transitions at TTL, rejects malformed models, and bounds retained entries
-ok 32 - forecast cache transitions at TTL, rejects malformed models, and bounds retained entries
-  ---
-  duration_ms: 5.3105
-  type: 'test'
-  ...
-# Subtest: unavailable browser storage degrades to defaults and false writes
-ok 33 - unavailable browser storage degrades to defaults and false writes
-  ---
-  duration_ms: 0.4542
-  type: 'test'
-  ...
-# Subtest: cloud opacities and parallax speeds respond monotonically to cloudCover and wind
-ok 34 - cloud opacities and parallax speeds respond monotonically to cloudCover and wind
-  ---
-  duration_ms: 0.2982
-  type: 'test'
-  ...
-# Subtest: rain particle count scales with condition, viewport area, and adaptive quality
-ok 35 - rain particle count scales with condition, viewport area, and adaptive quality
-  ---
-  duration_ms: 0.2183
-  type: 'test'
-  ...
-# Subtest: snow particle count and wobble step behave deterministically
-ok 36 - snow particle count and wobble step behave deterministically
-  ---
-  duration_ms: 0.2185
-  type: 'test'
-  ...
-# Subtest: lightning enforces hard <= 3 flashes/sec cap and stays off in reduced motion
-ok 37 - lightning enforces hard <= 3 flashes/sec cap and stays off in reduced motion
-  ---
-  duration_ms: 4.2012
-  type: 'test'
-  ...
-# Subtest: pure helpers validate DPR cap, transition timing, easing, and adaptive quality
-ok 38 - pure helpers validate DPR cap, transition timing, easing, and adaptive quality
-  ---
-  duration_ms: 0.5071
-  type: 'test'
-  ...
-# Subtest: createSceneManager switches all 36 presets with constant DOM count, handles visibility & reduced motion, and cleans up on destroy
-ok 39 - createSceneManager switches all 36 presets with constant DOM count, handles visibility & reduced motion, and cleans up on destroy
-  ---
-  duration_ms: 40.1985
-  type: 'test'
-  ...
-# Subtest: all 36 condition x phase palettes exist with valid structure and colors
-ok 40 - all 36 condition x phase palettes exist with valid structure and colors
+ok 30 - maps every documented WMO code and provides day and night icons
   ---
   duration_ms: 0.431
   type: 'test'
   ...
-# Subtest: all 36 palettes meet WCAG AA (>= 4.5:1) contrast in the upper hero sky for their declared scene tone
-ok 41 - all 36 palettes meet WCAG AA (>= 4.5:1) contrast in the upper hero sky for their declared scene tone
+# Subtest: scene phases follow location-local sunrise and sunset, including missing events and polar conditions
+ok 31 - scene phases follow location-local sunrise and sunset, including missing events and polar conditions
   ---
-  duration_ms: 0.8202
+  duration_ms: 0.5902
+  type: 'test'
+  ...
+# Subtest: store shallow-merges state and supplies both snapshots through unsubscribe
+ok 32 - store shallow-merges state and supplies both snapshots through unsubscribe
+  ---
+  duration_ms: 0.2596
+  type: 'test'
+  ...
+# Subtest: preferences recover from corrupt or unknown versions and sanitize, deduplicate, and cap lists
+ok 33 - preferences recover from corrupt or unknown versions and sanitize, deduplicate, and cap lists
+  ---
+  duration_ms: 1.5993
+  type: 'test'
+  ...
+# Subtest: forecast cache transitions at TTL, rejects malformed models, and bounds retained entries
+ok 34 - forecast cache transitions at TTL, rejects malformed models, and bounds retained entries
+  ---
+  duration_ms: 41.3583
+  type: 'test'
+  ...
+# Subtest: forecast cache rejects legacy partial or gapped windows on read and write
+ok 35 - forecast cache rejects legacy partial or gapped windows on read and write
+  ---
+  duration_ms: 3.9242
+  type: 'test'
+  ...
+# Subtest: forecast cache preserves both DST folds, skipped labels and fractional offsets
+ok 36 - forecast cache preserves both DST folds, skipped labels and fractional offsets
+  ---
+  duration_ms: 6.6105
+  type: 'test'
+  ...
+# Subtest: unavailable browser storage degrades to defaults and false writes
+ok 37 - unavailable browser storage degrades to defaults and false writes
+  ---
+  duration_ms: 1.1607
+  type: 'test'
+  ...
+# Subtest: cloud opacities and parallax speeds respond monotonically to cloudCover and wind
+ok 38 - cloud opacities and parallax speeds respond monotonically to cloudCover and wind
+  ---
+  duration_ms: 0.3227
+  type: 'test'
+  ...
+# Subtest: rain particle count scales with condition, viewport area, and adaptive quality
+ok 39 - rain particle count scales with condition, viewport area, and adaptive quality
+  ---
+  duration_ms: 0.2043
+  type: 'test'
+  ...
+# Subtest: snow particle count and wobble step behave deterministically
+ok 40 - snow particle count and wobble step behave deterministically
+  ---
+  duration_ms: 0.2354
+  type: 'test'
+  ...
+# Subtest: lightning enforces hard <= 3 flashes/sec cap and stays off in reduced motion
+ok 41 - lightning enforces hard <= 3 flashes/sec cap and stays off in reduced motion
+  ---
+  duration_ms: 4.2958
+  type: 'test'
+  ...
+# Subtest: pure helpers validate DPR cap, transition timing, easing, and adaptive quality
+ok 42 - pure helpers validate DPR cap, transition timing, easing, and adaptive quality
+  ---
+  duration_ms: 0.4036
+  type: 'test'
+  ...
+# Subtest: createSceneManager switches all 36 presets with constant DOM count, handles visibility & reduced motion, and cleans up on destroy
+ok 43 - createSceneManager switches all 36 presets with constant DOM count, handles visibility & reduced motion, and cleans up on destroy
+  ---
+  duration_ms: 47.2814
+  type: 'test'
+  ...
+# Subtest: all 36 condition x phase palettes exist with valid structure and colors
+ok 44 - all 36 condition x phase palettes exist with valid structure and colors
+  ---
+  duration_ms: 0.5362
+  type: 'test'
+  ...
+# Subtest: all 36 palettes meet WCAG AA (>= 4.5:1) contrast in the upper hero sky for their declared scene tone
+ok 45 - all 36 palettes meet WCAG AA (>= 4.5:1) contrast in the upper hero sky for their declared scene tone
+  ---
+  duration_ms: 0.4777
   type: 'test'
   ...
 # Subtest: interpolateColor blends endpoints and midpoints cleanly
-ok 42 - interpolateColor blends endpoints and midpoints cleanly
+ok 46 - interpolateColor blends endpoints and midpoints cleanly
   ---
-  duration_ms: 0.2139
+  duration_ms: 0.1014
   type: 'test'
   ...
 # Subtest: interpolatePalette and getPhaseBlendedPalette smoothly bridge phase boundaries
-ok 43 - interpolatePalette and getPhaseBlendedPalette smoothly bridge phase boundaries
+ok 47 - interpolatePalette and getPhaseBlendedPalette smoothly bridge phase boundaries
   ---
-  duration_ms: 0.2177
+  duration_ms: 0.342
   type: 'test'
   ...
 # Subtest: resolveScenePalette tunes snowpack and sun visibility from descriptor fields
-ok 44 - resolveScenePalette tunes snowpack and sun visibility from descriptor fields
+ok 48 - resolveScenePalette tunes snowpack and sun visibility from descriptor fields
   ---
-  duration_ms: 0.1596
+  duration_ms: 0.1909
   type: 'test'
   ...
 # Subtest: PRESETS covers the complete 36-entry Cartesian product of 9 conditions x 4 phases
-ok 45 - PRESETS covers the complete 36-entry Cartesian product of 9 conditions x 4 phases
+ok 49 - PRESETS covers the complete 36-entry Cartesian product of 9 conditions x 4 phases
   ---
-  duration_ms: 0.2765
+  duration_ms: 0.2824
   type: 'test'
   ...
 # Subtest: getPreset uses safe own-property lookup and ignores invalid keys
-ok 46 - getPreset uses safe own-property lookup and ignores invalid keys
+ok 50 - getPreset uses safe own-property lookup and ignores invalid keys
   ---
-  duration_ms: 0.1108
+  duration_ms: 0.1219
   type: 'test'
   ...
 # Subtest: gauge fractions clamp and preserve missing values
-ok 47 - gauge fractions clamp and preserve missing values
+ok 51 - gauge fractions clamp and preserve missing values
   ---
-  duration_ms: 0.1024
+  duration_ms: 0.1074
   type: 'test'
   ...
 # Subtest: sun marker follows its arc and parses wall-clock fields
-ok 48 - sun marker follows its arc and parses wall-clock fields
+ok 52 - sun marker follows its arc and parses wall-clock fields
   ---
-  duration_ms: 0.2299
+  duration_ms: 0.548
   type: 'test'
   ...
 # Subtest: daily ranges handle flat, missing and ordinary domains
-ok 49 - daily ranges handle flat, missing and ordinary domains
+ok 53 - daily ranges handle flat, missing and ordinary domains
   ---
-  duration_ms: 0.1129
+  duration_ms: 0.1247
   type: 'test'
   ...
 # Subtest: all widget modules load
-ok 50 - all widget modules load
+ok 54 - all widget modules load
   ---
-  duration_ms: 15.5797
+  duration_ms: 58.4339
   type: 'test'
   ...
-1..50
-# tests 50
+1..54
+# tests 54
 # suites 0
-# pass 50
+# pass 54
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1060.1974
+# duration_ms 1400.2159

@@ -36,3 +36,7 @@
 6. See [lead commands, counts and limitations](../PROGRESS.md), [contrast table](contrast.md) and [ownership audit](../COMPLIANCE.md). The lead reproduced 50 tests before review and 54 after the data fix, all passing.
 7. Physical GPS, a hands-on screen reader and physical touch devices were not tested. No visible browser session was started.
 8. The provider can return errors. Tests cover controlled failures separately from live calls. Desktop emulation cannot predict all phone performance.
+
+## Performance follow-up
+
+A0, unchanged model and authority. The four paths in e59d025 are index.html for module preload hints, css/layout.css for the initial sky, js/main.js for startup ordering and js/ui/dashboard.js for the view-factory exports. The latter is a private A5 module. The public contract is unchanged. See [measurements](performance.json) and [progress](../PROGRESS.md) for all scores, commands, environment and limitations. No change requests from this step. No production host tested.

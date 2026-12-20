@@ -45,6 +45,7 @@ function observe(page) {
 async function ready(page, scene = 'clear-day') {
   await page.goto(`${base}?scene=${scene}`, { waitUntil: 'load' });
   await page.waitForFunction(() => document.querySelectorAll('.sc-hourly__time').length === 24 && document.querySelectorAll('.sc-ranges__row').length === 7, null, { timeout: 15000 });
+  await page.locator('#sky .sc-sky__landscape').waitFor({ state: 'attached', timeout: 15000 });
   await page.waitForTimeout(1200);
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   assert.equal(await page.locator('.sc-hourly__time').count(), 24);
